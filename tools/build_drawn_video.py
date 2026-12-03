@@ -24,7 +24,7 @@ FPS = 30
 SHOTS = [("k1", 6.8333), ("k2", 11.9), ("k3", 20.4667), ("k4", 24.1667), ("k5", 29.1333)]
 END = 45.845          # the length of the soundtrack
 FADE = 0.45           # the fade to black at the very end
-POSTER_AT = 6.6       # Dave and his five cards, close
+POSTER_AT = 6.77      # Dave and his five cards, close, on the last frame of the first shot (his eyes are open there)
 
 
 def run(cmd):
