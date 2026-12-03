@@ -40,6 +40,7 @@ def main():
     ap.add_argument("--brand", help="the small line at the bottom")
     ap.add_argument("--look", help='"store" sets two short lines large')
     ap.add_argument("--head-start", type=float, default=0, help="seconds of the mascot's flight already behind her on the first frame")
+    ap.add_argument("--tag-at", type=float, default=0, help="seconds after the first frame that the second line comes in (0: there from the start)")
     args = ap.parse_args()
 
     from playwright.sync_api import sync_playwright
@@ -59,18 +60,19 @@ def main():
         page.goto(base + "stage.html", wait_until="networkidle")
         page.evaluate("document.fonts.ready")
         page.wait_for_timeout(400)
-        page.evaluate("([head, tag, start, brand, look]) => { stage.begin(); stage.end(head || undefined, tag === null ? undefined : tag, start, brand === null ? undefined : brand, look || undefined); }",
-                      [args.head, args.tag, args.head_start, args.brand, args.look])
+        page.evaluate("([head, tag, start, brand, look, tagAt]) => { stage.begin(); stage.end(head || undefined, tag === null ? undefined : tag, start, brand === null ? undefined : brand, look || undefined, tagAt || undefined); }",
+                      [args.head, args.tag, args.head_start, args.brand, args.look, args.tag_at])
         page.wait_for_timeout(100)
         # Take the clock away from the page: fades are finished at once, everything else is paused and
-        # will be set by hand. The flight starts from the head start; the stars carry on from wherever they were.
+        # will be set by hand.
         held = page.evaluate("""() => {
             window.__held = [];
             for (const a of document.getAnimations()) {
                 if (a instanceof CSSTransition) { a.finish(); continue; }
                 a.pause();
                 const name = a.animationName || '';
-                window.__held.push([a, name.indexOf('fly') === 0 ? 0 : a.currentTime]);
+                // the flight and the second line count from the card's first frame; the stars carry on from wherever they were
+                window.__held.push([a, (name.indexOf('fly') === 0 || name.indexOf('end') === 0) ? 0 : a.currentTime]);
             }
             return window.__held.length;
         }""")

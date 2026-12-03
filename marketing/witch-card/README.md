@@ -1,6 +1,6 @@
 # Witch Card video
 
-How the 45-second video for Witch Card is made, so it can be remade when the app or the script changes.
+How the 47-second video for Witch Card is made, so it can be remade when the app or the script changes.
 
 ## The parts
 
@@ -9,9 +9,10 @@ How the 45-second video for Witch Card is made, so it can be remade when the app
 | Script and shot list | Google Doc "Witch Card video script and shot list" in the TSS Marketing folder |
 | The skit (Dave, the checkout line, the kitchen, the card reader) | Generated in ElevenLabs: stills from one locked drawing of Dave, then a Seedance 2.5 clip from each still. The clips are in `gen/clips`. `gen/SOURCES.md` has the flow, the prompts, the faults found and the cost. |
 | The numbers, the offer on his phone, the mascot's arrival | Drawn in code, `gen/overlay.html`, and laid over the clips one frame at a time. The mascot is the app's own art (`toon/witch-fly.webp`). |
-| Phone demo | Recorded from the real app by `tools/record_demo.py` on `tools/demo/stage.html`, with the sample wallet standing in a grocery store. `gen/beats.json` says when each word lands. |
+| Phone demo | Recorded from the real app by `tools/record_demo.py` on `tools/demo/stage.html`, with the sample wallet standing in a grocery store. Its captions land on the narrator's words. |
 | End card | The card in `tools/demo/stage.html`, rendered one frame at a time by `tools/render_end_card.py` so the mascot's flight is even. |
-| Sound | `soundtrack.m4a`: the approved mix of the narration (ElevenLabs text to speech, voice Monotone Mike, model eleven_v4) over one instrumental from ElevenLabs Music. The film uses it up to the narrator's last word, 3 dB louder, then `gen/chime.mp3`. `words.json` has the time of every spoken word. |
+| Narration | `gen/voice.mp3`: one take, ElevenLabs text to speech, voice Drew, model eleven_v4. `gen/words.json` has the time of every spoken word, from a speech-to-text pass over the take (which also confirmed every word was said as written). |
+| Music | `gen/music.mp3`: one instrumental from ElevenLabs Music, mixed low and pressed down further while he speaks. |
 
 ## Building it
 
@@ -20,17 +21,17 @@ With a checkout of the app next to this repository (or `DEMO_APP` pointing at on
     python3 tools/build_generated_video.py --out marketing/witch-card/witch-card.mp4
 
 It cuts the four skit shots, records the phone demo, renders the end card, joins them on the narrator's
-sentences, builds the sound and writes the MP4 with a poster frame beside it. The skit and the sound come
-out the same every time. The demo is a live recording and the stars on the end card are scattered at
-random, so those differ a little from run to run.
+sentences, mixes the sound and writes the MP4 with a poster frame and a caption file beside it. The skit
+and the sound come out the same every time. The demo is a live recording and the stars on the end card
+are scattered at random, so those differ a little from run to run.
 
 For the copy on the site, build with `--crf 22` (the master at the default is about 19 MB), then:
 
     cp marketing/witch-card/witch-card.mp4 src/assets/video/witch-card.mp4
     cp marketing/witch-card/witch-card-poster.jpg src/assets/video/witch-card-poster.jpg
+    cp marketing/witch-card/witch-card.vtt src/assets/video/witch-card.vtt
 
-The captions on the page are `src/assets/video/witch-card.vtt`. They follow the narration. This cut drops
-the spoken web address, so the last cue has to go when this cut goes on the site.
+The caption file holds the spoken lines (`cues` in the edit), timed from the word timings.
 
 ## Changing the cut
 
@@ -42,9 +43,23 @@ Everything about the cut is in `gen/edit.json`:
 - `overlays`: where the drawn things sit (in 1920x1080) and when they happen (seconds into the part).
 - `timeline`: the frame the demo starts on, the frame the end card comes up, the length. The shots must
   add up to the demo's start frame; the build stops if they do not.
-- `end_card`: its three lines. `sound`: where the mix is cut, where the chime comes in and how loud.
+- `demo`: the caption words beside the phone and which word of the narration the first one is.
+- `end_card`: its three lines, how far along her flight the mascot starts, and when the second line
+  comes in.
+- `sound`: how long before the first word, the levels, where the music is picked up from, and where it
+  comes up at the end.
+- `cues`: the spoken lines for the caption file, each with how many narration words it covers.
 
-The cuts sit on the narrator's sentences: 6.83, 11.9, 20.47 and 29.13 seconds, at 24 frames a second.
+The cuts sit just ahead of the narrator's sentences: 6.88, 11.96, 20.79 and 29.92 seconds, at 24 frames a
+second. Film time is the time in `gen/words.json` plus the lead in `sound`.
+
+## A new narration
+
+Make the take, then get its word timings from a speech-to-text pass over the audio file itself (attach
+the file as a reference and transcribe that; transcribing the speech node directly only hands back the
+script). Read the transcript: it is the check that every word was said. Replace `gen/voice.mp3` and
+`gen/words.json`, then move the cuts and the overlay times in `gen/edit.json` to the new word times. The
+old sound-only build, `tools/build_video.py`, and `soundtrack.m4a` belong to the November version.
 
 ## Making a new clip
 

@@ -1,5 +1,5 @@
 {
- "about": "The cut of the Witch Card video. Frame numbers count from 0 in each clip. A range [a, b] takes every frame from a to b, forward or backward. Times in the overlays are seconds into the part.",
+ "about": "The cut of the Witch Card video. Frame numbers count from 0 in each clip. A range [a, b] takes every frame from a to b, forward or backward. Times in the overlays are seconds into the part. Times in the sound are seconds of the film.",
  "fps": 24,
  "shots": {
   "k1": {
@@ -7,10 +7,7 @@
     {
      "clip": "k1",
      "src": [
-      [
-       0,
-       163
-      ]
+      [0, 164]
      ]
     }
    ]
@@ -24,27 +21,14 @@
        "hold": 0,
        "n": 20
       },
-      [
-       0,
-       57
-      ]
+      [0, 57]
      ],
-     "push": [
-      1.0,
-      1.04,
-      0.4,
-      0.3
-     ]
+     "push": [1.0, 1.04, 0.4, 0.3]
     },
     {
      "still": "booklet.png",
      "n": 44,
-     "push": [
-      1.0,
-      1.07,
-      0.58,
-      0.62
-     ]
+     "push": [1.0, 1.07, 0.58, 0.62]
     }
    ]
   },
@@ -53,30 +37,16 @@
     {
      "clip": "k3",
      "src": [
-      [
-       54,
-       152
-      ],
-      [
-       151,
-       133
-      ]
+      [52, 152],
+      [151, 132]
      ],
      "overlay": "k3a",
-     "push": [
-      1.0,
-      1.05,
-      0.7,
-      0.53
-     ]
+     "push": [1.0, 1.05, 0.7, 0.53]
     },
     {
      "clip": "k3b",
      "src": [
-      [
-       30,
-       116
-      ]
+      [29, 119]
      ],
      "overlay": "k3b"
     }
@@ -87,10 +57,7 @@
     {
      "clip": "k45",
      "src": [
-      [
-       0,
-       207
-      ]
+      [0, 218]
      ],
      "overlay": "k45"
     }
@@ -100,60 +67,33 @@
  "overlays": {
   "k3a": {
    "draw": "k3",
-   "tag": [
-    1357,
-    578
-   ],
-   "tagAt": 3.05,
-   "five": [
-    0,
-    0
-   ],
+   "tag": [1357, 578],
+   "tagAt": 3.32,
+   "five": [0, 0],
    "fiveAt": 99
   },
   "k3b": {
    "draw": "k3",
-   "tag": [
-    0,
-    0
-   ],
+   "tag": [0, 0],
    "tagAt": 99,
-   "five": [
-    398,
-    780
-   ],
+   "five": [398, 780],
    "fiveAt": 0.15
   },
   "k45": {
    "draw": "k45",
-   "panel": [
-    1335,
-    105
-   ],
+   "panel": [1335, 105],
    "panelScale": 0.68,
    "showAt": 0.45,
-   "cardAt": 2.75,
+   "cardAt": 2.55,
    "swipeAt": 4.08,
-   "twinkle": [
-    1400,
-    170
-   ],
+   "twinkle": [1400, 170],
    "twinkleAt": 6.05,
    "witch": {
-    "t0": 7.15,
-    "t1": 8.25,
-    "from": [
-     -240,
-     330
-    ],
-    "via": [
-     640,
-     -180
-    ],
-    "to": [
-     1410,
-     205
-    ],
+    "t0": 7.3,
+    "t1": 8.4,
+    "from": [-240, 330],
+    "via": [640, -180],
+    "to": [1410, 205],
     "size": 290
    }
   }
@@ -165,25 +105,102 @@
   "k45"
  ],
  "timeline": {
-  "demo_at": 699,
-  "card_at": 1008,
+  "demo_at": 718,
+  "card_at": 1018,
   "dissolve": 12,
-  "total": 1080,
-  "fade": 12
+  "total": 1128,
+  "fade": 14
+ },
+ "demo": {
+  "first_word": 84,
+  "captions": [
+   ["Open", true, true],
+   ["it", false, false],
+   ["at", false, true],
+   ["the", false, false],
+   ["register.", false, false],
+   ["It", false, true],
+   ["knows", false, false],
+   ["where", false, false],
+   ["you", false, false],
+   ["are,", false, false],
+   ["and", false, true],
+   ["pulls", false, false],
+   ["out", false, false],
+   ["the", false, false],
+   ["card", false, false],
+   ["that", false, true],
+   ["<em>earns</em>", false, false],
+   ["<em>the</em>", false, false],
+   ["<em>most</em>.", false, false],
+   ["The", false, true],
+   ["rest", false, false],
+   ["of", false, false],
+   ["your", false, false],
+   ["wallet", false, false],
+   ["sits", false, true],
+   ["under", false, false],
+   ["it,", false, false],
+   ["ranked.", false, false],
+   ["No", true, true],
+   ["ads.", false, false],
+   ["No", false, true],
+   ["sponsors.", false, false],
+   ["<em>99</em>", false, true],
+   ["<em>cents</em>,", false, false],
+   ["once.", false, false]
+  ]
  },
  "end_card": {
   "head": "Witch Card",
   "tag": "On the Google Play Store",
   "brand": "No magic. Just math.",
   "look": "store",
-  "head_start": 2.2
+  "head_start": 0.9,
+  "tag_at": 1.15
  },
  "sound": {
-  "voice_ends": 41.98,
-  "chime": "chime.mp3",
-  "chime_at": 41.8,
-  "chime_db": -8.0,
-  "gain_db": 3.0
+  "voice": "voice.mp3",
+  "lead": 0.1,
+  "voice_db": 2.3,
+  "music": "music.mp3",
+  "music_from": 2.25,
+  "music_db": -21.0,
+  "lift_db": 7.0,
+  "lift_from": 44.9,
+  "lift_to": 45.2,
+  "duck": {
+   "threshold": 0.1,
+   "ratio": 2.5,
+   "attack": 30,
+   "release": 500
+  },
+  "ceiling": 0.89
  },
+ "cues": [
+  ["So this is Dave.", 4],
+  ["Dave has five credit cards.", 5],
+  ["Dave has no idea what any of them do.", 9],
+  ["The bank mailed him a forty-seven page booklet once.", 8],
+  ["He used it to level a table.", 7],
+  ["So Dave grabs the blue one.", 6],
+  ["The blue one earns one percent on groceries.", 8],
+  ["The green one earns five.", 5],
+  ["Dave will never know this.", 5],
+  ["His money app wanted to help.", 6],
+  ["It offered him a sixth card.", 6],
+  ["Nobody was going to tell Dave which card to use.", 10],
+  ["Well.", 1],
+  ["Almost nobody.", 2],
+  ["Witch Card.", 2],
+  ["Open it at the register.", 5],
+  ["It knows where you are, and pulls out the card that earns the most.", 14],
+  ["The rest of your wallet sits under it, ranked.", 9],
+  ["No ads.", 2],
+  ["No sponsors.", 2],
+  ["Ninety-nine cents, once.", 3],
+  ["Witch Card.", 2],
+  ["On the Google Play Store.", 5]
+ ],
  "poster_at": 5.0
 }

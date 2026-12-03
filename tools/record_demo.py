@@ -118,8 +118,8 @@ def main():
         # "end_head" and "end_tag" in the beats replace the two lines of the end card: the big line (the web
         # address unless told otherwise) and the line under it.
         if beats.get("end_tag") or beats.get("end_head"):
-            page.evaluate("([head, tag, start, brand, look]) => stage.end(head || undefined, tag === null ? undefined : tag, start, brand === null ? undefined : brand, look || undefined)",
-                          [beats.get("end_head"), beats.get("end_tag"), beats.get("end_head_start", 0), beats.get("end_brand"), beats.get("end_look")])
+            page.evaluate("([head, tag, start, brand, look, tagAt]) => stage.end(head || undefined, tag === null ? undefined : tag, start, brand === null ? undefined : brand, look || undefined, tagAt || undefined)",
+                          [beats.get("end_head"), beats.get("end_tag"), beats.get("end_head_start", 0), beats.get("end_brand"), beats.get("end_look"), beats.get("end_tag_at")])
         else:
             page.evaluate("stage.end()")
         at("stop")

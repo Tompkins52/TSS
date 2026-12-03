@@ -34,7 +34,27 @@ the action plainly.
 Other stills: the booklet under the table leg (`stills/booklet.png`, generation `6ytlvglsMmp5E7G2TAXQ`),
 the kitchen start frame (`FjwJQYSBhG6zHOaDSStQ`), the card reader start frame (`KUMEiDoaMggzYrbPlGFE`),
 the close-up start frame (`M3ElEX3RRSlPEMyv2AO8`), the phone start frame (`9SCfAoIEj11GO5kHl6TE`).
-The chime is `chime.mp3` (sound effects v3, node `pZCO8HktfSqDncyK2R8R`, generation `DpJr8QCbXTN2uRNpt99r`).
+A chime made for an earlier draft (sound effects v3, node `pZCO8HktfSqDncyK2R8R`, generation
+`DpJr8QCbXTN2uRNpt99r`) is no longer used.
+
+## The narration and the music
+
+- **Narration:** `voice.mp3`, text to speech, model `eleven_v4`, voice Drew (`lCfIptVKzlPoj4vLmTLz`, a
+  library voice: American, deadpan). Node `8azgMuYEhg27yx5y5cyu`, take A, generation
+  `ABNto9xaux5SOkymkrNI` (take B is `uuJUb0Y0rc4XFA30gWo6`). The text began with the tag `[deadpan]`,
+  wrote the numbers as digits (47-page, 1 percent, 5, 99 cents) and ended "Witch Card. On the Google
+  Play Store." The runner-up voice was Axel, Deadpan Cynic (`RIxlkEgVTlW2XuYWyYjL`).
+- **Word timings:** `words.json`, from a speech-to-text pass (Scribe) over a copy of the take attached as
+  a file. It heard every word of the script, numbers included. Transcribing the speech node itself costs
+  nothing but only returns the script with rough times.
+- **Music:** `music.mp3`, ElevenLabs Music v2.5, instrumental, 52 seconds, node `ZKAGVzUfx3HW58obbfr3`,
+  generation `BDFtSMlpFoZFMVEduI6Q`. About 99 beats a minute, a steady level, and its own ending at 47.4
+  to 48.0 seconds. The film picks it up 2.25 seconds in so that ending lands just after the last word.
+
+> Light, playful sneaky-comedy underscore. Plucked pizzicato strings and soft marimba over a gentle
+> upright bass, with a few celesta sparkles, a little mischievous and magical. Steady mid tempo around
+> 100 BPM, quiet and sparse the whole way through so it sits under a narrator, no drums, no big build,
+> ending on a soft resolved chord.
 
 ## The prompts for the clips
 
@@ -94,12 +114,14 @@ Every prompt ends with the same style paragraph:
 ElevenLabs credits at $0.000165 each: a Seedance 2.5 clip at 720p is 3,361 credits a second (5 seconds
 $2.77, 7 seconds $3.88, 10 seconds $5.55), a still made from a reference is 433 credits ($0.07), a sound
 effect is 8 credits. The proof (look, master frame, kitchen) was 20,268 credits ($3.34). The rest of the
-skit was 110,162 credits ($18.18). Total 130,430 credits, about $21.50.
+skit was 110,162 credits ($18.18). The new narration and music were 2,325 credits ($0.38): two narration
+takes 1,298, one music take 780, the speech-to-text check 247. Total 132,755 credits, about $21.90.
 
 ## Known gaps
 
 - The card tap (k3) is a close angle on a plain wall. The cashier and the shelves of the wide shots are
   not behind the counter.
-- The narration is the approved November mix, cut after "Ninety-nine cents, once." The voice it was
-  made with (Monotone Mike) is not in the ElevenLabs workspace this was built in, so the ending has no
-  spoken line, only the chime.
+- The November narration was voiced by Monotone Mike, a voice that is not in the ElevenLabs workspace
+  this was built in. The narration here is a new take in a different voice.
+- Nobody has listened to the voice or the music on the way to this build: they were checked by
+  transcript and by measurement only.

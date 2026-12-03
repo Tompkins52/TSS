@@ -65,6 +65,9 @@
   .end.store .url { font-size: 128px; letter-spacing: -.025em; }
   .end.store .tag { margin-top: 14px; font-size: 62px; font-weight: 700; color: #FFD67E; }
   .end.store .brand { font-size: 34px; }
+  /* the second line can wait for the narrator: it comes in --tag-at seconds after the card */
+  .end.timed .tag { opacity: 0; animation: endtag .45s ease-out var(--tag-at, 1s) forwards; }
+  @keyframes endtag { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 </style>
 <div id="stage">
   <div class="stars" id="stars"></div>
@@ -116,12 +119,13 @@
     // two lines (the name and the tagline), since "no app store" is not true there.
     // headStart: seconds of her flight already behind her when the card appears, for a short end card.
     // brand: the small line at the bottom, if it should say something other than the company's name.
-    // look: "store" sets two short lines large.
-    end(head, tag, headStart, brand, look) {
+    // look: "store" sets two short lines large. tagAt: seconds after the card appears that the second line comes in.
+    end(head, tag, headStart, brand, look, tagAt) {
       if (head) $('end').querySelector('.url').textContent = head;
       if (tag !== undefined) $('end').querySelector('.tag').textContent = tag;
       if (brand !== undefined) $('end').querySelector('.brand').textContent = brand;
       if (look) $('end').classList.add(look);
+      if (tagAt) { $('end').style.setProperty('--tag-at', tagAt + 's'); $('end').classList.add('timed'); }
       $('end').classList.add('on'); $('phone').classList.remove('on'); $('cap').innerHTML = '';
       // A fresh flyer, so the flight starts now rather than when the page loaded.
       const old = $('flyer'), fresh = old.cloneNode(true);
