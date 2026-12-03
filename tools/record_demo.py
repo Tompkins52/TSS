@@ -56,6 +56,7 @@ def main():
     ap.add_argument("--beats", help="JSON file of beat name to second")
     ap.add_argument("--out", default=os.path.join(ROOT, "marketing", "demo", "demo.mp4"))
     ap.add_argument("--scale", type=float, default=2.0, help="device scale factor while recording (2 keeps text crisp)")
+    ap.add_argument("--fps", type=int, default=30, help="frames a second in the file written (24 to sit beside 24 fps footage)")
     args = ap.parse_args()
     beats = dict(BEATS)
     if args.beats:
@@ -114,9 +115,11 @@ def main():
                 page.wait_for_timeout(int(wait * 1000))
             page.evaluate("stage.word(%s, %s, %s)" % (json.dumps(w["text"]), "true" if w["block"] else "false", "true" if w["line"] else "false"))
         at("end")
-        # "end_tag" in the beats replaces the line under the address on the end card.
-        if beats.get("end_tag"):
-            page.evaluate("([t, h]) => stage.end(undefined, t, h)", [beats["end_tag"], beats.get("end_head_start", 0)])
+        # "end_head" and "end_tag" in the beats replace the two lines of the end card: the big line (the web
+        # address unless told otherwise) and the line under it.
+        if beats.get("end_tag") or beats.get("end_head"):
+            page.evaluate("([head, tag, start, brand, look, tagAt]) => stage.end(head || undefined, tag === null ? undefined : tag, start, brand === null ? undefined : brand, look || undefined, tagAt || undefined)",
+                          [beats.get("end_head"), beats.get("end_tag"), beats.get("end_head_start", 0), beats.get("end_brand"), beats.get("end_look"), beats.get("end_tag_at")])
         else:
             page.evaluate("stage.end()")
         at("stop")
@@ -137,7 +140,7 @@ def main():
             start = float(line.split("black_end:")[1].split()[0])
             break
     subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", "%.3f" % start, "-i", path,
-                    "-r", "30", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-an", args.out], check=True)
+                    "-r", str(args.fps), "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-an", args.out], check=True)
     print("wrote", args.out, "(lead-in %.2fs trimmed)" % start)
     shutil.rmtree(work, ignore_errors=True)
     return 0
