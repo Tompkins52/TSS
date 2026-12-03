@@ -80,7 +80,7 @@ function person(o) {
 }
 const hairShort = (color) => (p) => el('path', { d: 'M -74 -92 Q -40 -170 10 -150 Q 60 -165 76 -96 Q 40 -126 0 -118 Q -40 -126 -74 -92 Z', fill: color, class: 'ink' }, p);
 const hairBun = (color) => (p) => { el('path', { d: 'M -78 -70 Q -70 -160 0 -150 Q 70 -160 78 -70 Q 40 -112 0 -112 Q -40 -112 -78 -70 Z', fill: color, class: 'ink' }, p); el('circle', { cx: 0, cy: -158, r: 30, fill: color, class: 'ink' }, p); };
-const hairCap = (color) => (p) => { el('path', { d: 'M -80 -110 Q 0 -175 80 -110 Z', fill: color, class: 'ink' }, p); el('path', { d: 'M 40 -112 L 120 -104 L 44 -88 Z', fill: color, class: 'ink' }, p); };
+const hairCap = (color) => (p) => { el('path', { d: 'M -80 -110 Q 0 -175 80 -110 Z', fill: color, class: 'ink' }, p); el('path', { d: 'M 40 -112 L 100 -105 L 44 -88 Z', fill: color, class: 'ink' }, p); };
 const hairKid = (color) => (p) => el('path', { d: 'M -70 -100 Q -30 -150 0 -130 Q 20 -170 40 -130 Q 70 -140 72 -96 Q 0 -120 -70 -100 Z', fill: color, class: 'ink' }, p);
 
 const CARD_COLORS = ['#2d5bd1', '#2f9e5a', '#d9a521', '#8d8d94', '#d14b3a'];

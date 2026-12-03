@@ -121,7 +121,7 @@ WC_SEED = """(ids) => {
   localStorage.clear();
   localStorage.setItem('whichcard.state.v1', JSON.stringify({ wallet, customCards: [], trips: {}, dismissed,
     prefs: { priority: 'cash', payMethod: 'card', redeem: {}, theme: 'light', location: true, showAnywhere: true },
-    disclaimed: true, onboarded: true, locationAsked: true }));
+    disclaimed: true, onboarded: true, locationAsked: true, mapOK: true }));
 }"""
 
 
@@ -341,8 +341,10 @@ def main():
             phone = pages["phone"].context
             phone.grant_permissions(["geolocation"])
             phone.set_geolocation(WC_HERE)
-            # The app asks one of two public map servers; both answer with the same two businesses.
+            # The app asks two public map services at once. The stand-in answers for one and the other is
+            # held back, so the screen never depends on what a live service says about this spot.
             pages["phone"].route("**/api/interpreter", lambda route: route.fulfill(status=200, content_type="application/json", body=json.dumps(WC_PLACES)))
+            pages["phone"].route("**/photon.komoot.io/**", lambda route: route.abort())
 
         # Is each product up and answering with its own page?
         for key, product in PRODUCTS.items():
