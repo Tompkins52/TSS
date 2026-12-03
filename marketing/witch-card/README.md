@@ -25,16 +25,17 @@ sentences, mixes the sound and writes the MP4 with a poster frame and a caption 
 and the sound come out the same every time. The demo is a live recording and the stars on the end card
 are scattered at random, so those differ a little from run to run.
 
-The master (the default `--crf 17`) is about 20 MB. The copy on the site is that checked master made
-smaller, not a second build, because the demo is a live recording and a second build is not the same film:
+The master (the default `--crf 17`) is about 20 MB. Since December 3, 2026 the product page plays the
+video from YouTube (TS Systems channel, https://youtu.be/tnRHD2vBlYA). The page shows the poster with a play
+button and loads YouTube's privacy-enhanced player only when it is pressed (`data-yt` in
+`src/pages/products/witch-card.html`, the click handler in `src/assets/js/product.js`). The privacy page
+says what pressing play means; keep it true if the player changes. To put up a new cut:
 
-    ffmpeg -i marketing/witch-card/witch-card.mp4 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p \
-        -c:a copy -movflags +faststart src/assets/video/witch-card.mp4
-    cp marketing/witch-card/witch-card-poster.jpg src/assets/video/witch-card-poster.jpg
-    cp marketing/witch-card/witch-card.vtt src/assets/video/witch-card.vtt
-
-The copy on the site from December 3, 2026 is 10.7 MB and matches its master to 48.5 dB (PSNR); the
-sound is the master's, copied.
+1. Upload the checked master to YouTube, the file itself and not a second build (the demo is a live
+   recording, so a second build is not the same film), and add `witch-card.vtt` as its subtitles, with
+   timing.
+2. Put the new video id in `data-yt` and in the link's `href` on the product page.
+3. `cp marketing/witch-card/witch-card-poster.jpg src/assets/video/witch-card-poster.jpg`
 
 The caption file holds the spoken lines (`cues` in the edit), timed from the word timings.
 

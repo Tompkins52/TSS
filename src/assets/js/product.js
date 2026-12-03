@@ -330,4 +330,19 @@
     ["play", "volumechange"].forEach(function (ev) { watch.addEventListener(ev, captions); });
     captions();
   }
+  /* ---------- A video that plays from YouTube: nothing loads from YouTube until play is pressed ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll("a[data-yt]"), function (a) {
+    a.addEventListener("click", function (ev) {
+      if (ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;   // a new-tab click just opens YouTube
+      ev.preventDefault();
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(a.getAttribute("data-yt")) + "?autoplay=1&rel=0&playsinline=1";
+      f.title = a.getAttribute("data-yt-title") || "Video";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      a.parentNode.replaceChild(f, a);
+      f.focus();
+    });
+  });
 })();

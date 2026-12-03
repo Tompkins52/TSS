@@ -43,12 +43,13 @@ scripts: assets/js/product.js
       <p>Dave has five credit cards and no idea what any of them do. Forty-seven seconds on what Witch Card does about that, with the app itself at the end.</p>
     </div>
     <div class="watch-frame">
-      <video controls playsinline preload="metadata" poster="{{root}}assets/video/witch-card-poster.jpg" width="1920" height="1080" aria-label="Witch Card in sixty seconds">
-        <source src="{{root}}assets/video/witch-card.mp4" type="video/mp4">
-        <track kind="captions" src="{{root}}assets/video/witch-card.vtt" srclang="en" label="English">
-        Your browser does not play MP4 video. <a href="{{root}}assets/video/witch-card.mp4">Download the video</a> instead.
-      </video>
+      <a class="yt-play" href="https://www.youtube.com/watch?v=tnRHD2vBlYA" data-yt="tnRHD2vBlYA" data-yt-title="Witch Card: Which Card to Use">
+        <img src="{{root}}assets/video/witch-card-poster.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+        <span class="yt-play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        <span class="visually-hidden">Play the Witch Card video, 47 seconds, from YouTube</span>
+      </a>
     </div>
+    <p class="watch-note small muted">The video plays from YouTube once you press play. <a href="{{root}}privacy.html#website">Privacy</a></p>
   </div>
 </section>
 
