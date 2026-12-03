@@ -25,11 +25,16 @@ sentences, mixes the sound and writes the MP4 with a poster frame and a caption 
 and the sound come out the same every time. The demo is a live recording and the stars on the end card
 are scattered at random, so those differ a little from run to run.
 
-For the copy on the site, build with `--crf 22` (the master at the default is about 19 MB), then:
+The master (the default `--crf 17`) is about 20 MB. The copy on the site is that checked master made
+smaller, not a second build, because the demo is a live recording and a second build is not the same film:
 
-    cp marketing/witch-card/witch-card.mp4 src/assets/video/witch-card.mp4
+    ffmpeg -i marketing/witch-card/witch-card.mp4 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p \
+        -c:a copy -movflags +faststart src/assets/video/witch-card.mp4
     cp marketing/witch-card/witch-card-poster.jpg src/assets/video/witch-card-poster.jpg
     cp marketing/witch-card/witch-card.vtt src/assets/video/witch-card.vtt
+
+The copy on the site from December 3, 2026 is 10.7 MB and matches its master to 48.5 dB (PSNR); the
+sound is the master's, copied.
 
 The caption file holds the spoken lines (`cues` in the edit), timed from the word timings.
 
