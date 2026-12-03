@@ -109,12 +109,15 @@
     clear() { $('cap').innerHTML = ''; },
     // The end card. With no words given it shows the web address; a cut for an app store passes its own
     // two lines (the name and the tagline), since "no app store" is not true there.
-    end(head, tag) {
+    // headStart: seconds of her flight already behind her when the card appears, for a short end card.
+    end(head, tag, headStart) {
       if (head) $('end').querySelector('.url').textContent = head;
       if (tag !== undefined) $('end').querySelector('.tag').textContent = tag;
       $('end').classList.add('on'); $('phone').classList.remove('on'); $('cap').innerHTML = '';
       // A fresh flyer, so the flight starts now rather than when the page loaded.
-      const old = $('flyer'), fresh = old.cloneNode(true); old.replaceWith(fresh);
+      const old = $('flyer'), fresh = old.cloneNode(true);
+      if (headStart) fresh.style.animationDelay = (-headStart) + 's';
+      old.replaceWith(fresh);
     },
   };
   window.stage = stage;

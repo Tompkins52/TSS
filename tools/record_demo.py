@@ -87,6 +87,7 @@ def main():
             time.sleep(0.9)
             route.fulfill(status=200, content_type="application/json", body=json.dumps(PLACES))
         page.route("**/api/interpreter", places)
+        page.route("**/photon.komoot.io/**", lambda route: route.abort())   # the app asks two map services; the stand-in answers for one
 
         # Seed the wallet in the app's own storage from a file that does not run the app.
         page.goto(base + "app/icons/icon-192.png", wait_until="domcontentloaded")
@@ -113,7 +114,11 @@ def main():
                 page.wait_for_timeout(int(wait * 1000))
             page.evaluate("stage.word(%s, %s, %s)" % (json.dumps(w["text"]), "true" if w["block"] else "false", "true" if w["line"] else "false"))
         at("end")
-        page.evaluate("stage.end()")
+        # "end_tag" in the beats replaces the line under the address on the end card.
+        if beats.get("end_tag"):
+            page.evaluate("([t, h]) => stage.end(undefined, t, h)", [beats["end_tag"], beats.get("end_head_start", 0)])
+        else:
+            page.evaluate("stage.end()")
         at("stop")
         path = page.video.path()
         ctx.close()
