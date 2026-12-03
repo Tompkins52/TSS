@@ -1,0 +1,189 @@
+{
+ "about": "The cut of the Witch Card video. Frame numbers count from 0 in each clip. A range [a, b] takes every frame from a to b, forward or backward. Times in the overlays are seconds into the part.",
+ "fps": 24,
+ "shots": {
+  "k1": {
+   "parts": [
+    {
+     "clip": "k1",
+     "src": [
+      [
+       0,
+       163
+      ]
+     ]
+    }
+   ]
+  },
+  "k2": {
+   "parts": [
+    {
+     "clip": "k2",
+     "src": [
+      {
+       "hold": 0,
+       "n": 20
+      },
+      [
+       0,
+       57
+      ]
+     ],
+     "push": [
+      1.0,
+      1.04,
+      0.4,
+      0.3
+     ]
+    },
+    {
+     "still": "booklet.png",
+     "n": 44,
+     "push": [
+      1.0,
+      1.07,
+      0.58,
+      0.62
+     ]
+    }
+   ]
+  },
+  "k3": {
+   "parts": [
+    {
+     "clip": "k3",
+     "src": [
+      [
+       54,
+       152
+      ],
+      [
+       151,
+       133
+      ]
+     ],
+     "overlay": "k3a",
+     "push": [
+      1.0,
+      1.05,
+      0.7,
+      0.53
+     ]
+    },
+    {
+     "clip": "k3b",
+     "src": [
+      [
+       30,
+       116
+      ]
+     ],
+     "overlay": "k3b"
+    }
+   ]
+  },
+  "k45": {
+   "parts": [
+    {
+     "clip": "k45",
+     "src": [
+      [
+       0,
+       207
+      ]
+     ],
+     "overlay": "k45"
+    }
+   ]
+  }
+ },
+ "overlays": {
+  "k3a": {
+   "draw": "k3",
+   "tag": [
+    1357,
+    578
+   ],
+   "tagAt": 3.05,
+   "five": [
+    0,
+    0
+   ],
+   "fiveAt": 99
+  },
+  "k3b": {
+   "draw": "k3",
+   "tag": [
+    0,
+    0
+   ],
+   "tagAt": 99,
+   "five": [
+    398,
+    780
+   ],
+   "fiveAt": 0.15
+  },
+  "k45": {
+   "draw": "k45",
+   "panel": [
+    1335,
+    105
+   ],
+   "panelScale": 0.68,
+   "showAt": 0.45,
+   "cardAt": 2.75,
+   "swipeAt": 4.08,
+   "twinkle": [
+    1400,
+    170
+   ],
+   "twinkleAt": 6.05,
+   "witch": {
+    "t0": 7.15,
+    "t1": 8.25,
+    "from": [
+     -240,
+     330
+    ],
+    "via": [
+     640,
+     -180
+    ],
+    "to": [
+     1410,
+     205
+    ],
+    "size": 290
+   }
+  }
+ },
+ "order": [
+  "k1",
+  "k2",
+  "k3",
+  "k45"
+ ],
+ "timeline": {
+  "demo_at": 699,
+  "card_at": 1008,
+  "dissolve": 12,
+  "total": 1080,
+  "fade": 12
+ },
+ "end_card": {
+  "head": "Witch Card",
+  "tag": "On the Google Play Store",
+  "brand": "No magic. Just math.",
+  "look": "store",
+  "head_start": 2.2
+ },
+ "sound": {
+  "voice_ends": 41.98,
+  "chime": "chime.mp3",
+  "chime_at": 41.8,
+  "chime_db": -8.0,
+  "gain_db": 3.0
+ },
+ "poster_at": 5.0
+}

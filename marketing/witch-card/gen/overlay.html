@@ -1,0 +1,124 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Overlays for the generated skit</title>
+<style>
+  @font-face { font-family: "Cap"; src: url("../../../tools/demo/caption.ttf"); font-weight: 100 900; }
+  html, body { margin: 0; background: transparent; }
+  svg { display: block; width: 1920px; height: 1080px; }
+  text { font-family: "Cap", "Liberation Sans", Arial, sans-serif; font-weight: 800; }
+  .ink { stroke: #1a1410; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+<svg id="s" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('s');
+const INK = '#1a1410';
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; }
+function g(attrs, parent) { return el('g', attrs || {}, parent); }
+function txt(s, attrs, parent) { const e = el('text', attrs, parent); e.textContent = s; return e; }
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const span = (t, a, b) => { const k = clamp((t - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
+const lerp = (a, b, k) => a + (b - a) * k;
+// A pop: 0, overshoot to 1.12, settle at 1.
+function pop(t, t0, d) { const k = clamp((t - t0) / d, 0, 1); if (k <= 0) return 0; if (k < .6) return 1.12 * (k / .6) * (2 - k / .6); return lerp(1.12, 1, (k - .6) / .4); }
+
+// A tag with a pointer, holding a number. (x, y) is the tip of the pointer.
+function tag(x, y, label, k, fill, side) {
+  if (k <= 0) return;
+  const w = 330, h = 200, r = 34, dx = side === 'left' ? -1 : 1;
+  const p = g({ transform: `translate(${x} ${y}) scale(${k})` });
+  const bx = dx > 0 ? 46 : -46 - w, by = -h - 40;
+  el('path', { d: `M 0 0 L ${dx * 62} ${-44} L ${dx * 120} ${-44} Z`, fill, class: 'ink', 'stroke-width': 9 }, p);
+  el('rect', { x: bx, y: by, width: w, height: h, rx: r, fill, class: 'ink', 'stroke-width': 9 }, p);
+  el('path', { d: `M ${dx * 66} ${-46} L ${dx * 116} ${-46}`, stroke: fill, 'stroke-width': 12, fill: 'none' }, p);
+  txt(label, { x: bx + w / 2, y: by + h / 2 + 52, 'text-anchor': 'middle', 'font-size': 150, fill: INK }, p);
+}
+// A number that floats up and fades, never noticed.
+function ghost(x, y, label, alpha, k) {
+  if (alpha <= 0) return;
+  const p = g({ transform: `translate(${x} ${y}) scale(${k})`, opacity: alpha });
+  txt(label, { x: 0, y: 0, 'text-anchor': 'middle', 'font-size': 170, fill: '#58c476', class: 'ink', 'stroke-width': 7, 'paint-order': 'stroke' }, p);
+}
+function star(x, y, r, fill, a, rot, parent) {
+  if (a <= 0 || r <= 0) return;
+  const q = r * .28;
+  el('path', { d: `M 0 ${-r} Q ${q} ${-q} ${r} 0 Q ${q} ${q} 0 ${r} Q ${-q} ${q} ${-r} 0 Q ${-q} ${-q} 0 ${-r} Z`, fill, opacity: a, class: 'ink', 'stroke-width': 4,
+                transform: `translate(${x} ${y}) rotate(${rot || 0})` }, parent);
+}
+function card(x, y, w, color, rot, parent) {
+  const h = w * .63, p = g({ transform: `translate(${x} ${y}) rotate(${rot || 0})` }, parent);
+  el('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: w * .07, fill: color, class: 'ink', 'stroke-width': 6 }, p);
+  el('rect', { x: -w / 2 + w * .1, y: -h * .12, width: w * .17, height: h * .26, rx: 4, fill: '#f2c94c', class: 'ink', 'stroke-width': 4 }, p);
+  el('rect', { x: -w / 2 + w * .1, y: h * .24, width: w * .5, height: h * .08, rx: 3, fill: 'rgba(255,255,255,.55)' }, p);
+  return p;
+}
+// The money app's screen, shown large beside Dave. s is a set of 0..1 amounts.
+function panel(x, y, s) {
+  if (s.show <= 0) return;
+  const W = 400, H = 760, k = s.show;
+  // It arrives from beside his phone and, when he lowers the phone, sinks away after it.
+  const p = g({ transform: `translate(${x + (1 - k) * 60} ${y + s.leave * 90}) scale(${lerp(.86, 1, k) * (1 - .08 * s.leave) * (s.size || 1)})`, opacity: clamp(k * 1.4, 0, 1) * (1 - s.leave) });
+  el('rect', { x: 0, y: 0, width: W, height: H, rx: 54, fill: '#1e1b22', class: 'ink', 'stroke-width': 10 }, p);
+  el('rect', { x: 18, y: 18, width: W - 36, height: H - 36, rx: 38, fill: '#f6f3fb' }, p);
+  el('rect', { x: W / 2 - 46, y: 30, width: 92, height: 16, rx: 8, fill: '#1e1b22' }, p);
+  const cid = 'clip' + Math.random().toString(36).slice(2);
+  const cp = el('clipPath', { id: cid }, p); el('rect', { x: 18, y: 18, width: W - 36, height: H - 36, rx: 38 }, cp);
+  const c = g({ 'clip-path': `url(#${cid})` }, p), inner = g({ transform: `translate(${s.swipe * 460} 0)` }, c);
+  // the app's own header
+  el('circle', { cx: 62, cy: 104, r: 20, fill: '#2e9e6b' }, inner);
+  el('rect', { x: 94, y: 90, width: 150, height: 12, rx: 6, fill: '#c9c3d6' }, inner);
+  el('rect', { x: 94, y: 110, width: 96, height: 10, rx: 5, fill: '#ddd8e6' }, inner);
+  // the offer
+  if (s.note > 0) {
+    const n = g({ transform: `translate(${W / 2} 270) scale(${s.note})` }, inner);
+    el('rect', { x: -164, y: -110, width: 328, height: 220, rx: 26, fill: '#fff', class: 'ink', 'stroke-width': 7 }, n);
+    el('circle', { cx: -124, cy: -68, r: 15, fill: '#e2483d' }, n);
+    el('rect', { x: -96, y: -76, width: 120, height: 14, rx: 7, fill: '#d5cfe0' }, n);
+    txt("YOU'RE", { x: 0, y: -4, 'text-anchor': 'middle', 'font-size': 58, fill: INK }, n);
+    txt('PRE-APPROVED!', { x: 0, y: 52, 'text-anchor': 'middle', 'font-size': 30, fill: '#e2483d' }, n);   // 267 wide in a 328 box
+  }
+  // the sixth card, sliding up
+  if (s.card > 0) {
+    const cy = lerp(H + 120, 520, s.card);
+    const q = card(W / 2, cy, 250, '#b565d8', -7, inner);
+    if (s.glint > 0 && s.glint < 1) el('rect', { x: lerp(-170, 170, s.glint), y: -100, width: 26, height: 200, fill: 'rgba(255,255,255,.6)', transform: 'skewX(-20)' }, q);
+  }
+}
+// The witch on her broom: the real mascot art, flown along a curve.
+function witch(t, f) {
+  const k = span(t, f.t0, f.t1); if (k <= 0) return;
+  const a = [f.from[0], f.from[1]], c = [f.via[0], f.via[1]], b = [f.to[0], f.to[1]];
+  const at = (u) => [(1 - u) * (1 - u) * a[0] + 2 * (1 - u) * u * c[0] + u * u * b[0], (1 - u) * (1 - u) * a[1] + 2 * (1 - u) * u * c[1] + u * u * b[1]];
+  const e = 1 - Math.pow(1 - k, 2.2), P = at(e), bob = k >= 1 ? 8 * Math.sin((t - f.t1) * 2 * Math.PI * 1.1) : 0;
+  for (let i = 1; i <= 14; i++) {   // gold dust behind her
+    const u = e - i * .035; if (u <= 0) break;
+    const Q = at(u), life = 1 - i / 15;
+    star(Q[0] - 40 + 26 * Math.sin(i * 2.3), Q[1] + 70 + 20 * Math.cos(i * 1.7), 7 + 9 * life * (i % 3 === 0 ? 1.5 : 1), '#ffd76a', life * (k < 1 ? 1 : clamp(1 - (t - f.t1) * 2.2, 0, 1)), i * 31);
+  }
+  const w = f.size, h = w * 836 / 760, tilt = lerp(-14, 0, e);
+  el('image', { href: '../toon/witch-fly.webp', x: -w / 2, y: -h / 2, width: w, height: h, transform: `translate(${P[0]} ${P[1] + bob}) rotate(${tilt})` });
+}
+
+const SHOTS = {
+  // The card reader. P: where things are and when (seconds into the shot).
+  k3(t, P) {
+    tag(P.tag[0], P.tag[1], '1%', pop(t, P.tagAt, .34), '#a5e8a0', 'right');
+    const r = span(t, P.fiveAt, P.fiveAt + 2.3);
+    if (t >= P.fiveAt) ghost(P.five[0] - 26 * r, P.five[1] - 250 * r, '5%', clamp(span(t, P.fiveAt, P.fiveAt + .3) - span(t, P.fiveAt + 1.2, P.fiveAt + 2.3), 0, 1) * .8, lerp(.5, 1, span(t, P.fiveAt, P.fiveAt + .6)));
+  },
+  // The money app's offer, then the witch.
+  k45(t, P) {
+    panel(P.panel[0], P.panel[1], {
+      size: P.panelScale || 1,
+      show: span(t, P.showAt, P.showAt + .4), note: pop(t, P.showAt + .45, .3), card: span(t, P.cardAt, P.cardAt + .45), glint: (t - P.cardAt - .5) / .45,
+      swipe: span(t, P.swipeAt, P.swipeAt + .28), leave: span(t, P.swipeAt + .3, P.swipeAt + .64),
+    });
+    const tw = P.twinkleAt;
+    star(P.twinkle[0], P.twinkle[1], 46 * Math.sin(Math.PI * clamp((t - tw) / .5, 0, 1)), '#ffd76a', t >= tw && t <= tw + .5 ? 1 : 0, (t - tw) * 120);
+    star(P.twinkle[0] + 70, P.twinkle[1] + 50, 22 * Math.sin(Math.PI * clamp((t - tw - .12) / .4, 0, 1)), '#fff3c4', t >= tw + .12 && t <= tw + .52 ? 1 : 0, 20);
+    witch(t, P.witch);
+  },
+};
+// The lettering's typeface has to be in before the first frame is drawn, or that frame gets a stand-in.
+window.lettering = document.fonts.load('800 40px Cap');
+function drawOverlay(shot, t, P) { while (svg.firstChild) svg.removeChild(svg.firstChild); if (SHOTS[shot]) SHOTS[shot](t, P || {}); }
+</script>
