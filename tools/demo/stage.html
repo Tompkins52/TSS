@@ -10,6 +10,8 @@
   html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; font-family: "Archivo WC", system-ui, sans-serif; color: #F3F1F6; }
   #stage { position: absolute; inset: 0; background: linear-gradient(#1D0F34, #2C1647 55%, #241238); opacity: 0; transition: opacity .4s; }
   #stage.on { opacity: 1; }
+  /* The cards laid over the stage are for looking at; taps go through to the phone under them. */
+  .title, .cap, .end { pointer-events: none; }
   .stars i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #FFE9B8; opacity: .55; animation: twinkle 2.4s ease-in-out infinite alternate; }
   @keyframes twinkle { from { opacity: .15; transform: scale(.7); } to { opacity: .8; transform: scale(1); } }
 
@@ -105,7 +107,11 @@
     // A whole caption at once, for runs timed by hand.
     say(lines) { lines.forEach((t, i) => t.split(' ').forEach((x, j) => stage.word(x, i === 0 && j === 0, j === 0))); },
     clear() { $('cap').innerHTML = ''; },
-    end() {
+    // The end card. With no words given it shows the web address; a cut for an app store passes its own
+    // two lines (the name and the tagline), since "no app store" is not true there.
+    end(head, tag) {
+      if (head) $('end').querySelector('.url').textContent = head;
+      if (tag !== undefined) $('end').querySelector('.tag').textContent = tag;
       $('end').classList.add('on'); $('phone').classList.remove('on'); $('cap').innerHTML = '';
       // A fresh flyer, so the flight starts now rather than when the page loaded.
       const old = $('flyer'), fresh = old.cloneNode(true); old.replaceWith(fresh);

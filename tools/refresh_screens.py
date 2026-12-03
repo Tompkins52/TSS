@@ -121,7 +121,7 @@ WC_SEED = """(ids) => {
   localStorage.clear();
   localStorage.setItem('whichcard.state.v1', JSON.stringify({ wallet, customCards: [], trips: {}, dismissed,
     prefs: { priority: 'cash', payMethod: 'card', redeem: {}, theme: 'light', location: true, showAnywhere: true },
-    disclaimed: true, onboarded: true, locationAsked: true }));
+    disclaimed: true, onboarded: true, locationAsked: true, mapOK: true }));
 }"""
 
 
