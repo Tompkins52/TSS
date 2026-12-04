@@ -217,7 +217,7 @@ a.fam-lock:hover .fam-mark { transform: rotate(-6deg) scale(1.06); }
 /* Our products and Customer products: two tabs at the top of each page */
 .ptabs { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.25rem; margin: 0 0 1.3rem; border-radius: 999px; border: 1px solid var(--rule-on-dark); background: rgba(243, 244, 238, 0.07); }
 .band-dark .ptabs a { display: inline-block; padding: 0.45rem 1.05rem; border-radius: 999px; color: var(--text-on-dark); font-size: 0.93rem; font-weight: 600; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease; }
-.band-dark .ptabs a[aria-current="page"] { background: var(--sky-400); color: var(--ink); }
+.band-dark .ptabs a[aria-current="page"] { background: var(--sky-400); color: var(--on-sky); }
 .band-dark .ptabs a:not([aria-current]):hover { background: rgba(243, 244, 238, 0.12); color: #fff; }
 
 /* Groups that are not families: departments, on its own */

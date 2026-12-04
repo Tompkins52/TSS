@@ -23,6 +23,7 @@ src/
 build.py          assembles src/ into dist/ and writes sitemap.xml and robots.txt
 tools/refresh_screens.py      captures the product screens from the live products
 tools/og/                     draws the link preview pictures (src/assets/img/og/)
+tools/try/grab_apps.py        captures the eleven sample apps for the home page's wall (src/assets/img/try/)
 tools/capability/             the capability statement source and the script that renders its PDF
 .github/workflows/pages.yml   builds and deploys to GitHub Pages on every push to main
 .github/workflows/screens.yml refreshes the product screens once a day
@@ -39,15 +40,25 @@ priority: 0.8         sitemap priority (optional)
 -->
 ```
 
-Optional keys: `body_class` (a class on `<body>`, the home page uses `home`), `styles` and `scripts` (comma-separated files under the site root, loaded on that page only), `og_image` (the page's own link preview picture, under the site root; pages without one use `assets/img/og-image.png`), `redirect` (the page has moved; sends visitors on and stays out of the sitemap), and `noindex`.
+Optional keys: `body_class` (a class on `<body>`, the home page uses `home`), `styles` and `scripts` (comma-separated files under the site root, loaded on that page only), `og_image` (the page's own link preview picture, under the site root; pages without one use `assets/img/og/site.jpg`), `theme: light` (the page keeps its own light look; see "One dark world"), `redirect` (the page has moved; sends visitors on and stays out of the sitemap), and `noindex`.
 
 Inside a page, write `{{root}}` in front of any link to another page or asset (`{{root}}about.html`, `{{root}}assets/img/mark.svg`). The build replaces it with the right relative prefix, so pages in subfolders work and the site runs from a subpath or a root domain without changes.
 
+## One dark world
+
+The company's pages are drawn dark: steel, a faint drafting grid, and a sky glow behind everything (one fixed layer, `body.dark::before` in `site.css`). It is done with the design tokens, not a second stylesheet: the build puts `dark` on `<body>`, and `body.dark` points `--paper`, `--surface`, `--ink`, the blues, the status colors, and the button tokens (`--btn-bg`, `--btn-ink`) at dark values. The header takes the same values on every page. A light piece inside a dark page takes the light values back: the class `t-light`, or one of the pieces listed with it in `site.css` (the sample apps' screens, the sheets of paper in How a build goes, Upfront's own cards, the logo tiles on the brand page, the closing Start a build band). Pages with a look of their own say `theme: light` in their metadata and keep it under the dark header: the two family pages, Billhead, Part 107 Prep, and IntelliSafe. A new company page needs nothing; a new light island needs `t-light`.
+
 ## The home page
 
-The home page opens with the stage: a sample system that builds itself. The TSS shield flies in and lands in the window's title bar, the app is drawn as a blueprint on a dark grid, its parts arrive in order, the counters count up, and the window goes Live. Four scenes take turns every 6.4 seconds (work orders for public works, a permit desk, park district reservations, and an estimate for a small business), each in one of the Try page's palettes, with tabs to pick one, a pause button, and a "Use this one" link to the same app on the Try page. It pauses when it is off screen or the tab is hidden, and tilts toward a mouse pointer. Then 01 What we build (the six kinds of systems), 02 How a build goes (a scroll story on wide screens: the track pins, and the four steps, the papers, and a week counter advance as the visitor scrolls), 03 Our products and Also from TSS, 04 Customer products, 05 Try it, the veteran-owned band with the capability statement, and a light Start a build band before the footer. Phones get one section per screen.
+The home page opens with the stage: a sample system that builds itself. The TSS shield flies in and lands in the window's title bar, the app is drawn as a blueprint on a dark grid, its parts arrive in order, the counters count up, and the window goes Live. Four scenes take turns every 6.4 seconds (work orders for public works, a permit desk, park district reservations, and an estimate for a small business), each in one of the Try page's palettes, with tabs to pick one, a pause button, and a "Use this one" link to the same app on the Try page. It pauses when it is off screen or the tab is hidden, and tilts toward a mouse pointer. Under it is **Put your name on it**: the visitor types their organization's name and the system builds again under that name ("Elgin Parks work orders"). The name is written with `textContent`, never as markup, and is kept in `sessionStorage` (`tss-org`) for that browser tab only, so the Start a build form can fill in the organization; the privacy policy says so.
 
-It lives in `src/pages/index.html` (markup; the work orders scene is written in the page so it shows without script), `src/assets/css/home.css` (styles), and `src/assets/js/stage.js` (the stage and the How a build goes story). The other scenes are HTML strings in `SCENES` at the top of `stage.js`. The apps are drawn at a fixed 560 by 350 pixels (340 by 230 below 470 pixels of screen width) and scaled to the window with `--k`; parts marked `data-b` are measured and drawn as the blueprint. Nothing is sent anywhere.
+Then 01 What we build (six tiles, each with a mark that draws itself), 02 How a build goes, 03 Our products and Also from TSS, 04 Customer products, 05 Try it (the eleven sample apps drift past in two rows; pictures in `src/assets/img/try/`, made by `tools/try/grab_apps.py`), the veteran-owned band with the capability statement, and a light Start a build band before the footer.
+
+How a build goes is one story read three ways (`stage.js`, part 4). On wide screens the section pins and the page's own scrolling moves it along: the four steps, the papers, and a week counter. On phones and narrow screens it plays once when it arrives, and a slider drags it from the first call to the live system. With reduced motion every paper shows finished.
+
+Phones get one section per screen. On a phone the stage's canvas is 340 wide and as tall as the first screen has room for (`--ch`, set by `fit()` in `stage.js`), so the opening fills a short phone and a tall one alike; the lists inside run past the bottom edge the way a real app's would (`data-clip`). Each section's pieces arrive once as it lands (`html.js-arrive`, `section.arrived`); desktop keeps the site-wide fade-ins.
+
+It lives in `src/pages/index.html` (markup; the work orders scene is written in the page so it shows without script), `src/assets/css/home.css` (styles), and `src/assets/js/stage.js` (the stage and the How a build goes story). The other scenes are HTML strings in `SCENES` at the top of `stage.js`. The apps are drawn at a fixed 560 by 350 pixels (340 wide below 470 pixels of screen width) and scaled to the window with `--k`; parts marked `data-b` are measured and drawn as the blueprint. Nothing is sent anywhere.
 
 ## The sample apps (try/)
 

@@ -1,6 +1,7 @@
-/* The home page: a system that builds itself in the opening, and How a build goes as a scroll story.
-   No dependencies. With reduced motion (the phone's setting or the header's switch) everything shows
-   finished and nothing moves on its own. */
+/* The home page: a system that builds itself in the opening (under the visitor's own name, if they
+   type one), How a build goes as a story you scroll or drag through, the wall of sample apps, and the
+   way each section arrives on a phone. No dependencies. With reduced motion (the phone's setting or
+   the header's switch) everything shows finished and nothing moves on its own. */
 (function () {
   "use strict";
 
@@ -47,11 +48,14 @@
           '<div class="a-main">' +
             '<div class="a-head" data-b><h3>Queue</h3><span class="a-sum"><b data-count="4">4</b> applications this week</span><span class="a-btn solid w-only">Review next</span></div>' +
             '<div class="a-kpis w-only"><div class="a-kpi" data-b><small>Approved</small><b data-count="2">2</b></div><div class="a-kpi" data-b><small>Waiting</small><b data-count="2">2</b></div><div class="a-kpi" data-b><small>Fees</small><b data-count="285" data-pre="$">$285</b></div></div>' +
-            '<div class="a-tbl"><div class="a-tr h"><span>No.</span><span class="w-cell">Type</span><span>Address</span><span>Status</span></div>' +
+            '<div class="a-tbl" data-clip><div class="a-tr h"><span>No.</span><span class="w-cell">Type</span><span>Address</span><span>Status</span></div>' +
               '<div class="a-tr" data-b><b>2026-0139</b><span class="w-cell">Fence</span><span>118 Birch Ct<small>M. Alvarez</small></span><span class="pill ok">Approved</span></div>' +
               '<div class="a-tr" data-b><b>2026-0140</b><span class="w-cell">Deck</span><span>42 Lakeview Dr<small>T. Brennan, $135</small></span><span class="pill">Received</span></div>' +
               '<div class="a-tr" data-b><b>2026-0141</b><span class="w-cell">Sign</span><span>300 Main St<small>Site plan missing</small></span><span class="pill warn">Needs info</span></div>' +
-              '<div class="a-tr w-only" data-b><b>2026-0142</b><span class="w-cell">Garage sale</span><span>7 Pine St<small>D. Kowalski</small></span><span class="pill ok">Approved</span></div>' +
+              '<div class="a-tr" data-b><b>2026-0142</b><span class="w-cell">Garage sale</span><span>7 Pine St<small>D. Kowalski</small></span><span class="pill ok">Approved</span></div>' +
+              '<div class="a-tr n-row" data-b><b>2026-0143</b><span class="w-cell">Pool</span><span>15 Elm St<small>R. Osei, $150</small></span><span class="pill">Received</span></div>' +
+              '<div class="a-tr n-row" data-b><b>2026-0144</b><span class="w-cell">Driveway</span><span>9 Cedar Ave<small>L. Novak</small></span><span class="pill ok">Approved</span></div>' +
+              '<div class="a-tr n-row" data-b><b>2026-0145</b><span class="w-cell">Block party</span><span>Maple St<small>Street closure form</small></span><span class="pill warn">Needs info</span></div>' +
             "</div></div></div></div>" },
       { id: "park", code: "SYS-04", kind: "Reservations", sector: "Park district", html:
         '<div class="app sc-park" data-scene="park">' +
@@ -66,6 +70,12 @@
               ["Ball field 1", { 5: ["Hawks game", "9-11 am"] }]
             ]) + "</div>" +
             '<div class="a-note w-only" data-b>Room B on Wednesday is held until the deposit comes in.</div>' +
+            '<div class="a-list n-list" data-clip>' +
+              '<div class="a-li" data-b><b>Garden club</b><span>Room A</span><small>Mon, 6 to 8 pm</small><span class="pill ok">Paid</span></div>' +
+              '<div class="a-li" data-b><b>Story time</b><span>Room B</span><small>Wed, 10 to noon</small><span class="pill warn">Held</span></div>' +
+              '<div class="a-li" data-b><b>Hawks game</b><span>Ball field 1</span><small>Sat, 9 to 11 am</small><span class="pill ok">Paid</span></div>' +
+              '<div class="a-li" data-b><b>Reunion</b><span>Pavilion</span><small>Sat, 1 to 3 pm</small><span class="pill ok">Paid</span></div>' +
+            "</div>" +
           "</div></div></div>" },
       { id: "biz", code: "SYS-05", kind: "Estimates", sector: "Small business", html:
         '<div class="app sc-biz" data-scene="biz">' +
@@ -82,20 +92,45 @@
               '<div class="a-ln t" data-b><span>Total</span><span></span><span data-count="' + (sub + tax) + '" data-money>' + money2(sub + tax) + "</span></div>" +
             "</div>" +
             '<div class="a-note w-only" data-b>Valid for 30 days. Reply to this message to accept.</div>' +
+            '<div class="a-list n-list" data-clip>' +
+              '<div class="a-li" data-b><b>#1042</b><span>Oak Street Bakery</span><small>Two new outlets</small><span class="pill ok">Accepted</span></div>' +
+              '<div class="a-li" data-b><b>#1041</b><span>Prairie City Library</span><small>Lighting, reading room</small><span class="pill">Sent</span></div>' +
+              '<div class="a-li" data-b><b>#1040</b><span>Lakeside Dental</span><small>Service call</small><span class="pill ok">Accepted</span></div>' +
+            "</div>" +
             "</div></div></div>" }
     ];
 
-    /* ---- Size: the apps are drawn at a fixed size and scaled to the window ---- */
-    var size = "";
+    /* ---- Size: the apps are drawn at a fixed size and scaled to the window. On a phone the
+       canvas is 340 wide and as tall as the first screen has room for, so the opening fills
+       the screen on a short phone and a tall one alike. ---- */
+    var size = "", CH = 350;
+    var introEl = stage.closest(".intro"), grid = introEl && introEl.querySelector(".intro-grid");
+    var snapMQ = window.matchMedia ? window.matchMedia("(max-width: 879px) and (orientation: portrait) and (min-height: 560px) and (hover: none) and (pointer: coarse)") : { matches: false };
+    var baseH = window.innerHeight, baseW = window.innerWidth;
+    function narrowHeight(k) {
+      if (!snapMQ.matches || !grid) return 230;
+      var cs = getComputedStyle(introEl);
+      var other = grid.offsetHeight - screen.offsetHeight;   // everything in the opening but the screen itself
+      var room = baseH - 67 - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - other;
+      return Math.round(clamp(room / k, 230, 440));
+    }
     function fit() {
       var w = screen.clientWidth;
       if (!w) return;
+      if (window.innerWidth !== baseW) { baseW = window.innerWidth; baseH = window.innerHeight; }   // turned, not the keyboard
       var next = w < 470 ? "narrow" : "wide";
+      var k = w / (next === "narrow" ? 340 : 560);
       if (next !== size) {
         size = next; stage.setAttribute("data-size", size);
         if (building) finishNow();
       }
-      canvas.style.setProperty("--k", (w / (size === "narrow" ? 340 : 560)).toFixed(4));
+      var h = size === "narrow" ? narrowHeight(k) : 350;
+      if (Math.abs(h - CH) >= 2) {
+        CH = h; stage.style.setProperty("--ch", CH);
+        stage.toggleAttribute("data-tall", size === "narrow" && CH >= 300);
+        if (building) finishNow();
+      }
+      canvas.style.setProperty("--k", k.toFixed(4));
     }
 
     /* ---- Tabs ---- */
@@ -115,7 +150,10 @@
     var userPaused = false, offscreen = false, introDone = false, picked = false;
     function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
     function clearAll() { timers.forEach(clearTimeout); timers = []; clearTimeout(nextTimer); nextTimer = null; }
-    function setLive(live) { stateEl.classList.toggle("building", !live); stateEl.querySelector("b").textContent = live ? "Live" : "Building"; }
+    function setLive(live) {
+      stateEl.classList.toggle("building", !live); stateEl.querySelector("b").textContent = live ? "Live" : "Building";
+      stage.classList.toggle("is-live", live);
+    }
     function label(i) {
       var sc = SCENES[i];
       specEl.textContent = sc.code + " / " + sc.kind + " / " + sc.sector;
@@ -133,7 +171,7 @@
 
     /* ---- The blueprint: an outline for each part, drawn before the part arrives ---- */
     function blueprint(app) {
-      var cw = size === "narrow" ? 340 : 560, ch = size === "narrow" ? 230 : 350;
+      var cw = size === "narrow" ? 340 : 560, ch = CH;
       var cr = canvas.getBoundingClientRect(), k = cr.width / cw;
       bp.setAttribute("viewBox", "0 0 " + cw + " " + ch);
       bp.classList.remove("draw", "fade");
@@ -142,8 +180,10 @@
       parts.forEach(function (el, i) {
         if (!el.getClientRects().length) return;
         var r = el.getBoundingClientRect(), cs = getComputedStyle(el);
-        var x = (r.left - cr.left) / k, y = (r.top - cr.top) / k, w = r.width / k, h = r.height / k;
-        if (w < 2 || h < 2) return;
+        var top = r.top, bottom = r.bottom, clip = el.parentNode && el.parentNode.closest ? el.parentNode.closest("[data-clip]") : null;
+        if (clip) { var c = clip.getBoundingClientRect(); top = Math.max(top, c.top); bottom = Math.min(bottom, c.bottom); }
+        var x = (r.left - cr.left) / k, y = (top - cr.top) / k, w = r.width / k, h = (bottom - top) / k;
+        if (w < 2 || h < 4) return;
         var rect = document.createElementNS(SVG, "rect");
         var rx = Math.min(parseFloat(cs.borderTopLeftRadius) || 0, 10);
         rect.setAttribute("x", x.toFixed(1)); rect.setAttribute("y", y.toFixed(1));
@@ -190,12 +230,25 @@
       });
     }
 
+    /* ---- The visitor's own name on the system. It stays in this browser tab (sessionStorage),
+       so the Start a build form can fill in the organization; nothing is sent anywhere. ---- */
+    var org = "";
+    try { org = (sessionStorage.getItem("tss-org") || "").replace(/\s+/g, " ").trim().slice(0, 26); } catch (e) {}
+    function applyName(app) {
+      if (!org || !app) return;
+      var sc = SCENES[current], b = app.querySelector(".a-top b"), who = app.querySelector(".a-who");
+      if (b) b.textContent = org + " " + sc.kind.toLowerCase();
+      if (who && sc.id === "biz") who.textContent = org;
+      app.classList.add("named");
+    }
+
     /* ---- One scene: blueprint, parts, numbers, live ---- */
     function build(i, animate) {
       clearAll();
       current = i; label(i);
       appBox.innerHTML = SCENES[i].html;
       var app = appBox.querySelector(".app");
+      applyName(app);
       if (!animate) {
         building = false; bp.classList.remove("draw"); bp.classList.add("fade");
         setLive(true); runProgress(0);
@@ -243,6 +296,34 @@
       stage.classList.toggle("paused", userPaused);
       if (userPaused) hold(); else schedule();
     });
+
+    /* ---- Put your name on it ---- */
+    var nameForm = stage.querySelector("[data-name-form]"), nameInput = nameForm && nameForm.querySelector("input"), namedEl = stage.querySelector("[data-named]");
+    var startLink = introEl && introEl.querySelector(".intro-actions a");
+    function showNamed() {
+      if (!namedEl) return;
+      namedEl.textContent = "";
+      if (!org) { namedEl.hidden = true; return; }
+      var b = document.createElement("b"); b.textContent = org;
+      namedEl.appendChild(document.createTextNode("Built for ")); namedEl.appendChild(b);
+      namedEl.appendChild(document.createTextNode(" in a few seconds. The real one starts with "));
+      var a = document.createElement("a"); a.href = startLink ? startLink.getAttribute("href") : "start.html"; a.textContent = "one conversation";
+      namedEl.appendChild(a); namedEl.appendChild(document.createTextNode("."));
+      namedEl.hidden = false;
+    }
+    if (nameForm && nameInput) {
+      if (org) { nameInput.value = org; showNamed(); }
+      nameForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        org = nameInput.value.replace(/\s+/g, " ").trim().slice(0, 26);
+        try { if (org) sessionStorage.setItem("tss-org", org); else sessionStorage.removeItem("tss-org"); } catch (err) {}
+        nameInput.blur(); picked = true; showNamed();
+        fit();   // the line under the field takes room; the canvas gives it up
+        if (introDone) build(current, !motionOff());
+      });
+      nameInput.addEventListener("focus", hold);
+      nameInput.addEventListener("blur", function () { if (introDone) schedule(); });
+    }
 
     /* ---- Only run while it can be seen ---- */
     if ("IntersectionObserver" in window) {
@@ -315,6 +396,9 @@
     /* ---- Boot ---- */
     fit();
     if ("ResizeObserver" in window) new ResizeObserver(fit).observe(screen); else window.addEventListener("resize", fit);
+    window.addEventListener("orientationchange", function () { setTimeout(fit, 250); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    window.addEventListener("load", fit);
     label(0);
     if (motionOff()) {
       logo.classList.add("on"); introDone = true;
@@ -329,26 +413,58 @@
   })();
 
   /* =====================================================================
-     2. How a build goes: the papers fill in as the page scrolls (wide screens, motion on)
+     2. Sections arrive (touch phones): the page snaps a section at a time there, so each
+        section's pieces come in once, as it lands. Desktop keeps the site's own fade-ins.
+     ===================================================================== */
+  var root = document.documentElement;
+  var touchPhone = window.matchMedia && window.matchMedia("(max-width: 879px) and (hover: none) and (pointer: coarse)").matches;
+  var sections = document.querySelectorAll("main > section");
+  if (touchPhone && !motionOff() && "IntersectionObserver" in window) {
+    root.classList.add("js-arrive");
+    var arriveIo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("arrived"); arriveIo.unobserve(e.target); } });
+    }, { rootMargin: "-30% 0px -30% 0px" });
+    Array.prototype.forEach.call(sections, function (sec, i) { if (i === 0) sec.classList.add("arrived"); else arriveIo.observe(sec); });
+    document.addEventListener("tss:calm", function (e) {
+      if (e.detail) Array.prototype.forEach.call(sections, function (sec) { sec.classList.add("arrived"); });
+    });
+  }
+
+  /* =====================================================================
+     3. The wall of sample apps drifts only while it is on screen
+     ===================================================================== */
+  var wall = document.querySelector("[data-wall]");
+  if (wall && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { wall.classList.toggle("run", e.isIntersecting && !motionOff()); });
+    }, { threshold: 0.05 }).observe(wall);
+    document.addEventListener("tss:calm", function (e) { if (e.detail) wall.classList.remove("run"); });
+  }
+
+  /* =====================================================================
+     4. How a build goes. One story, three ways to read it:
+        "scroll": wide screens. The section pins and the page's own scrolling moves the build along.
+        "scrub":  phones and narrow screens. It plays once when it arrives, and a slider drags it
+                  from the first call to the live system.
+        "":       reduced motion. Every paper shows finished.
      ===================================================================== */
   var how = document.querySelector(".how"), track = how && how.querySelector("[data-how]");
   if (!how || !track) return;
   var steps = how.querySelectorAll(".how-steps li");
   var papers = how.querySelectorAll("[data-paper]");
   var weekEl = how.querySelector("[data-week]"), weekBar = how.querySelector("[data-weekbar]"), needEl = how.querySelector("[data-need]");
+  var scrub = how.querySelector("[data-scrub]"), range = scrub && scrub.querySelector("input");
   var CUTS = [0, 0.26, 0.54, 0.84, 1];
-  var live = false, ticking = false;
+  var mode = null, ticking = false, autoRaf = 0, played = false;
 
-  function wanted() { return window.innerWidth >= 880 && window.innerHeight >= 560 && !motionOff(); }
+  function wanted() {
+    if (motionOff()) return "";
+    return window.innerWidth >= 880 && window.innerHeight >= 560 ? "scroll" : (range ? "scrub" : "");
+  }
   function setAll(on) {
     Array.prototype.forEach.call(how.querySelectorAll("[data-at]"), function (el) { el.classList.toggle("on", on); });
   }
-  function paint() {
-    ticking = false;
-    if (!live) return;
-    var r = track.getBoundingClientRect();
-    var total = track.offsetHeight - (window.innerHeight - 67);
-    var p = clamp((67 - r.top) / Math.max(1, total), 0, 1);
+  function render(p) {
     var phase = p < CUTS[1] ? 1 : p < CUTS[2] ? 2 : p < CUTS[3] ? 3 : 4;
     var sub = clamp((p - CUTS[phase - 1]) / (CUTS[phase] - CUTS[phase - 1]), 0, 1);
     if (how.getAttribute("data-phase") !== String(phase)) how.setAttribute("data-phase", phase);
@@ -368,16 +484,53 @@
     if (weekEl) weekEl.textContent = wk;
     if (weekBar) weekBar.style.width = (wk / 8 * 100) + "%";
     if (needEl) needEl.textContent = wk >= 3 && wk <= 5 ? "The fee table" : "Nothing";
+    if (range) range.style.setProperty("--p", (p * 100).toFixed(1) + "%");
+  }
+  function paint() {
+    ticking = false;
+    if (mode !== "scroll") return;
+    var r = track.getBoundingClientRect();
+    var total = track.offsetHeight - (window.innerHeight - 67);
+    render(clamp((67 - r.top) / Math.max(1, total), 0, 1));
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+
+  // The slider: plays through once on arrival, then it is the visitor's to drag
+  function stopAuto() { if (autoRaf) { cancelAnimationFrame(autoRaf); autoRaf = 0; } }
+  function setP(p) { if (range) range.value = Math.round(p * 1000); render(p); }
+  function play(from, to, ms) {
+    stopAuto();
+    var t0 = performance.now();
+    (function step(now) {
+      var q = clamp((now - t0) / ms, 0, 1);
+      setP(from + (to - from) * q);
+      autoRaf = q < 1 && mode === "scrub" ? requestAnimationFrame(step) : 0;
+    })(t0);
+  }
+  if (range) {
+    range.addEventListener("input", function () { stopAuto(); render(range.value / 1000); });
+    ["pointerdown", "keydown"].forEach(function (ev) { range.addEventListener(ev, stopAuto); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting && mode === "scrub" && !played) { played = true; setTimeout(function () { if (mode === "scrub") play(0, 1, 9000); }, 500); }
+        });
+      }, { threshold: 0.6 }).observe(how.querySelector(".how-desk") || how);
+    }
+  }
+
   function setup() {
     var want = wanted();
-    if (want === live) { if (live) paint(); return; }
-    live = want;
-    how.classList.toggle("how-live", live);
-    if (live) { window.addEventListener("scroll", onScroll, { passive: true }); paint(); }
+    if (want === mode) { if (mode === "scroll") paint(); return; }
+    stopAuto();
+    if (mode === "scroll") window.removeEventListener("scroll", onScroll);
+    mode = want;
+    how.classList.toggle("how-live", mode !== "");
+    how.classList.toggle("how-scrub", mode === "scrub");
+    if (scrub) scrub.hidden = mode !== "scrub";
+    if (mode === "scroll") { window.addEventListener("scroll", onScroll, { passive: true }); paint(); }
+    else if (mode === "scrub") { setP(played ? 1 : 0); }
     else {
-      window.removeEventListener("scroll", onScroll);
       how.removeAttribute("data-phase");
       setAll(true);
       if (weekEl) weekEl.textContent = "8";
@@ -389,11 +542,15 @@
   // A step in the list takes you to its paper
   Array.prototype.forEach.call(steps, function (li) {
     li.addEventListener("click", function () {
-      if (!live) return;
       var n = +li.getAttribute("data-step");
-      var total = track.offsetHeight - (window.innerHeight - 67);
-      var top = track.getBoundingClientRect().top + window.scrollY - 67;
-      window.scrollTo({ top: top + total * (CUTS[n - 1] + 0.02), behavior: "smooth" });
+      if (mode === "scroll") {
+        var total = track.offsetHeight - (window.innerHeight - 67);
+        var top = track.getBoundingClientRect().top + window.scrollY - 67;
+        window.scrollTo({ top: top + total * (CUTS[n - 1] + 0.02), behavior: "smooth" });
+      } else if (mode === "scrub") {
+        played = true;
+        play(CUTS[n - 1], n === 3 ? 1 : CUTS[n] - 0.005, n === 3 ? 4200 : 2200);
+      }
     });
   });
   window.addEventListener("resize", setup);

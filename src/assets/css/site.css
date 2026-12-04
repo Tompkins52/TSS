@@ -59,6 +59,15 @@
   --ink-2: #364150;
   --muted: #5a6574;
 
+  /* Buttons: the fill, its hover, and the ink on it; --on-sky is the ink on any sky fill */
+  --btn-bg: #004a88;
+  --btn-bg-hover: #003a6b;
+  --btn-ink: #ffffff;
+  --on-sky: #06131c;
+  --tint-line: #c3d6ea;
+  --tint-sky: #e4f5fc;
+  --tint-sky-line: #a9dcf1;
+
   --text-on-dark: #f2f5f8;
   --muted-on-dark: #aab6c4;
   --rule-on-dark: rgba(242, 245, 248, 0.16);
@@ -157,7 +166,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-si
 
 .skip-link {
   position: absolute; left: var(--gutter); top: -100px;
-  background: var(--sky-400); color: var(--ink); padding: 0.5rem 0.9rem;
+  background: var(--sky-400); color: var(--on-sky); padding: 0.5rem 0.9rem;
   border-radius: var(--radius); font-weight: 600; z-index: 100;
 }
 .skip-link:focus { top: 8px; }
@@ -188,8 +197,8 @@ code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-si
   vertical-align: middle;
   white-space: nowrap;
 }
-.badge-ok { background: var(--blue-50); border-color: #c3d6ea; color: var(--blue-700); }
-.badge-brass { background: #e4f5fc; border-color: #a9dcf1; color: var(--sky-800); }
+.badge-ok { background: var(--blue-50); border-color: var(--tint-line); color: var(--blue-700); }
+.badge-brass { background: var(--tint-sky); border-color: var(--tint-sky-line); color: var(--sky-800); }
 .badge-dark { background: var(--steel-900); border-color: var(--steel-900); color: var(--text-on-dark); }
 
 .btn {
@@ -205,10 +214,10 @@ code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-si
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
-.btn-primary { background: var(--blue-700); color: #fff; border-color: var(--blue-700); }
-.btn-primary:hover { background: var(--blue-800); border-color: var(--blue-800); color: #fff; }
-.btn-brass { background: var(--sky-400); color: var(--ink); border-color: var(--sky-400); }
-.btn-brass:hover { background: var(--sky-300); border-color: var(--sky-300); color: var(--ink); }
+.btn-primary { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
+.btn-primary:hover { background: var(--btn-bg-hover); border-color: var(--btn-bg-hover); color: var(--btn-ink); }
+.btn-brass { background: var(--sky-400); color: var(--on-sky); border-color: var(--sky-400); }
+.btn-brass:hover { background: var(--sky-300); border-color: var(--sky-300); color: var(--on-sky); }
 .btn-outline { background: transparent; color: var(--blue-700); border-color: var(--blue-600); }
 .btn-outline:hover { background: var(--blue-50); color: var(--blue-800); }
 .btn-ghost { background: transparent; color: var(--text-on-dark); border-color: rgba(243, 244, 238, 0.45); }
@@ -273,8 +282,8 @@ code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-si
   border-bottom: 1px solid var(--stone-200);
 }
 .site-nav a[aria-current="page"] { color: var(--blue-700); font-weight: 600; }
-.site-nav a.btn, .site-nav a.btn[aria-current="page"] { color: #fff; }
-.site-nav a.btn:hover { color: #fff; }
+.site-nav a.btn, .site-nav a.btn[aria-current="page"] { color: var(--btn-ink); }
+.site-nav a.btn:hover { color: var(--btn-ink); }
 .site-nav li.nav-cta { padding-top: 0.9rem; }
 .site-nav li.nav-cta a { border: 0; text-align: center; }
 
@@ -683,3 +692,111 @@ html[data-calm]::view-transition-old(root), html[data-calm]::view-transition-new
 .compose p { margin: 0 0 0.6rem; }
 .compose textarea { width: 100%; min-height: 10rem; font: 0.86rem/1.5 var(--font-mono); padding: 0.7rem; border: 1px solid var(--stone-300); border-radius: var(--radius); background: var(--paper); color: var(--ink); resize: vertical; }
 .compose .actions { margin-top: 0.7rem; }
+
+
+/* ======================================================================
+   One dark world (December 2026, second pass)
+   The company's pages are drawn on steel, with a faint drafting grid and a sky glow
+   behind everything. The tokens above are pointed at dark values on body.dark (the
+   build adds the class unless a page says "theme: light") and in the header on every
+   page. A light piece inside a dark page (a sample app, a sheet of paper, a family's
+   own card) takes the light values back with .t-light.
+   ====================================================================== */
+body.dark, .site-header, .t-dark {
+  --paper: #0a0f14;
+  --surface: #131a23;
+  --stone-100: rgba(132, 213, 245, 0.055);
+  --stone-200: rgba(132, 213, 245, 0.15);
+  --stone-300: rgba(132, 213, 245, 0.3);
+  --ink: #f2f5f8;
+  --ink-2: #c6d0db;
+  --muted: #97a5b5;
+  --steel-600: #97a5b5;
+  --steel-100: #1b242e;
+  --blue-800: #ffffff;
+  --blue-700: #84d5f5;
+  --blue-600: #84d5f5;
+  --blue-500: #29b9ef;
+  --blue-50: rgba(41, 185, 239, 0.11);
+  --sky-800: #84d5f5;
+  --sky-700: #84d5f5;
+  --ok: #58d093;
+  --ok-ink: #7be0ae;
+  --warn: #f0b849;
+  --warn-ink: #f5c666;
+  --danger: #ff9488;
+  --btn-bg: #29b9ef;
+  --btn-bg-hover: #84d5f5;
+  --btn-ink: #06131c;
+  --tint-line: rgba(132, 213, 245, 0.36);
+  --tint-sky: rgba(41, 185, 239, 0.14);
+  --tint-sky-line: rgba(132, 213, 245, 0.42);
+  --shadow: 0 0 0 1px rgba(132, 213, 245, 0.05), 0 16px 36px rgba(0, 0, 0, 0.4);
+  --focus: 0 0 0 3px rgba(41, 185, 239, 0.4);
+  color-scheme: dark;
+}
+.t-light, body.dark .screen, body.dark .stage-app, body.dark .paper, body.dark .device, body.dark .fam-card.fam-up, body.dark .fam-block.fam-up, body.dark .sh-body, body.dark .fam-sheet, body.dark .logo-sheet .tile:not(.dark) {
+  --paper: #f7f8fa;
+  --surface: #ffffff;
+  --stone-100: #eef1f4;
+  --stone-200: #e0e5eb;
+  --stone-300: #c7cfd8;
+  --ink: #161d26;
+  --ink-2: #364150;
+  --muted: #5a6574;
+  --steel-600: #5f6b7a;
+  --steel-100: #e7ebf0;
+  --blue-800: #003a6b;
+  --blue-700: #004a88;
+  --blue-600: #0a5ca3;
+  --blue-500: #2a78c2;
+  --blue-50: #edf3f9;
+  --sky-800: #005a80;
+  --sky-700: #00729f;
+  --ok: #1e7b4a;
+  --ok-ink: #17643b;
+  --warn: #8a5d00;
+  --warn-ink: #7a5200;
+  --danger: #a3372b;
+  --btn-bg: #004a88;
+  --btn-bg-hover: #003a6b;
+  --btn-ink: #ffffff;
+  --tint-line: #c3d6ea;
+  --tint-sky: #e4f5fc;
+  --tint-sky-line: #a9dcf1;
+  --shadow: 0 1px 2px rgba(16, 22, 30, 0.06), 0 2px 8px rgba(16, 22, 30, 0.05);
+  --focus: 0 0 0 3px rgba(42, 120, 194, 0.35);
+  color-scheme: light;
+  color: var(--ink);
+}
+
+/* The ground: steel, a drafting grid, and two soft lights. One fixed layer, so nothing repaints on scroll. */
+body.dark { background: var(--paper); }
+body.dark::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(70% 55% at 88% -5%, rgba(0, 168, 230, 0.13), transparent 62%),
+    radial-gradient(60% 45% at -5% 105%, rgba(42, 120, 194, 0.14), transparent 60%),
+    linear-gradient(rgba(132, 213, 245, 0.04) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(132, 213, 245, 0.04) 1px, transparent 1px) 0 0 / 48px 48px,
+    var(--paper);
+}
+
+/* The header is the same dark glass on every page, family and product pages included */
+.site-header { background: rgba(10, 15, 20, 0.84); -webkit-backdrop-filter: saturate(150%) blur(14px); backdrop-filter: saturate(150%) blur(14px); border-bottom-color: rgba(132, 213, 245, 0.14); color: var(--ink); }
+.site-header .brand-name { color: #fff; }
+.site-header .mark .m1 { fill: url(#hd-m1); }
+.site-header .mark .m2 { fill: url(#hd-m2); }
+.site-header .mark .m3 { fill: url(#hd-m3); }
+.site-header .site-nav a[aria-current="page"]:not(.btn) { color: #fff; }
+.site-header .site-nav.is-open { background: #0d131a; box-shadow: 0 18px 30px rgba(0, 0, 0, 0.45); }
+.site-footer { border-top: 1px solid rgba(132, 213, 245, 0.12); }
+
+/* Dark bands sit in the same world: no hard edge where one ends */
+body.dark .band-dark { background: linear-gradient(180deg, rgba(23, 30, 39, 0.9), rgba(10, 15, 20, 0.35)); }
+body.dark .band-dark::after { background: linear-gradient(90deg, transparent, var(--sky-500) 18%, var(--sky-300) 50%, var(--sky-500) 82%, transparent); height: 1px; opacity: 0.8; }
+body.dark .section-green { background: rgba(41, 185, 239, 0.07); }
+body.dark .btn-outline { border-color: rgba(132, 213, 245, 0.5); }
+body.dark .btn-outline:hover { border-color: #fff; }
+body.dark ::selection { background: rgba(41, 185, 239, 0.35); color: #fff; }
+body.dark .logo-sheet .tile:not(.dark) { background: #ffffff; }
