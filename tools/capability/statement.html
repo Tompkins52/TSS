@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TSS capability statement</title>
+<meta name="author" content="Tompkins Software Systems LLC">
+<style>
+@font-face { font-family: M; src: url(ASSETS/fonts/Montserrat-700.woff2); font-weight: 700; }
+@font-face { font-family: M; src: url(ASSETS/fonts/Montserrat-800.woff2); font-weight: 800; }
+@font-face { font-family: P; src: url(ASSETS/fonts/PublicSans-Variable.woff2); font-weight: 100 900; }
+@font-face { font-family: J; src: url(ASSETS/fonts/picker/jetbrainsmono-600.woff2); font-weight: 600; }
+@page { size: letter; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { width: 8.5in; height: 11in; font: 400 11pt/1.36 P, sans-serif; color: #1d2733; -webkit-print-color-adjust: exact; print-color-adjust: exact; position: relative; overflow: hidden; }
+a { color: #0b5ea8; text-decoration: none; }
+.top { height: 1.12in; background: linear-gradient(180deg, #171e27, #10151b); color: #f2f5f8; position: relative; padding: 0 0.55in; display: flex; align-items: center; justify-content: space-between; overflow: hidden; }
+.top::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(242,245,248,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(242,245,248,0.05) 1px, transparent 1px); background-size: 0.3in 0.3in; }
+.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 0.07in; background: #00a8e6; }
+.top > * { position: relative; }
+.logo { height: 0.56in; display: block; }
+.title { text-align: right; }
+.title .k { font: 600 8.5pt/1.2 J, monospace; letter-spacing: 0.1em; text-transform: uppercase; color: #84d5f5; }
+.title h1 { margin: 0.05in 0 0; font: 800 18pt/1.1 M, sans-serif; letter-spacing: -0.01em; }
+.title p { margin: 0.04in 0 0; font-size: 10pt; color: #c3ccd6; }
+.lede { margin: 0.2in 0.55in 0.16in; font-size: 11.5pt; line-height: 1.4; color: #10151b; }
+.body { display: grid; grid-template-columns: 1fr 2.85in; gap: 0.28in; padding: 0 0.55in; }
+h2 { margin: 0 0 0.07in; font: 600 8.5pt/1.2 J, monospace; letter-spacing: 0.1em; text-transform: uppercase; color: #0b6fa8; }
+.sec { margin-bottom: 0.17in; }
+.sys { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.065in; }
+.sys li { display: grid; grid-template-columns: 0.58in 1fr; gap: 0 0.06in; }
+.sys .c { font: 600 8pt/1.7 J, monospace; color: #5a6574; letter-spacing: 0.03em; }
+.sys b { display: block; font: 700 10.5pt/1.3 M, sans-serif; color: #10151b; }
+.sys span:not(.c) { display: block; color: #3b4652; }
+.habits { margin: 0; padding: 0 0 0 1.05em; }
+.habits li { margin: 0 0 0.04in; }
+.habits b { color: #10151b; }
+.perf { display: grid; gap: 0.08in; }
+.perf b { font: 700 10.5pt/1.3 M, sans-serif; color: #10151b; }
+.perf i { font-style: normal; font: 600 7.5pt/1 J, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #0b6fa8; margin-left: 0.06in; }
+.perf p { margin: 0.02in 0 0; color: #3b4652; }
+.side { background: #f1f4f7; border-radius: 0.08in; padding: 0.17in 0.18in; border-top: 0.05in solid #00a8e6; align-self: start; }
+.side dl { margin: 0; display: grid; gap: 0.085in; }
+.side dt, .side .ck { font: 600 7.5pt/1.2 J, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #5a6574; }
+.side dd { margin: 0.015in 0 0; font-size: 9.5pt; line-height: 1.35; color: #10151b; }
+.side dd.big { font: 700 11.5pt/1.2 M, sans-serif; letter-spacing: 0.02em; }
+.naics { display: grid; grid-template-columns: auto 1fr; gap: 0.01in 0.08in; }
+.naics b { font: 600 8.5pt/1.55 J, monospace; }
+.naics span { font-size: 9pt; color: #3b4652; }
+.contact { margin-top: 0.15in; padding-top: 0.12in; border-top: 1px solid #d5dce3; }
+.contact .ck { margin: 0 0 0.03in; }
+.contact a { display: block; font-weight: 650; font-size: 9pt; white-space: nowrap; }
+.foot { position: absolute; left: 0.55in; right: 0.55in; bottom: 0.32in; display: flex; justify-content: space-between; font: 600 7.5pt/1.2 J, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #7a8592; border-top: 1px solid #d5dce3; padding-top: 0.09in; }
+</style>
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="ASSETS/img/logo-reversed.svg" alt="TSS">
+  <div class="title">
+    <div class="k">Capability statement</div>
+    <h1>Tompkins Software Systems LLC</h1>
+    <p>100 percent veteran-owned</p>
+  </div>
+</header>
+
+<p class="lede">A systems developer and integrator. We design, build, and run complete systems under the customer's name, connected to what they already use, and we publish our own app brands.</p>
+
+<main class="body">
+  <div>
+    <section class="sec">
+      <h2>Core competencies</h2>
+      <ul class="sys">
+        <li><span class="c">SYS-01</span><div><b>Work orders and field apps</b><span>Requests, crews, inspections, weekly reports</span></div></li>
+        <li><span class="c">SYS-02</span><div><b>Training and compliance</b><span>Courses, certificates, incidents, inspections</span></div></li>
+        <li><span class="c">SYS-03</span><div><b>Permits, requests, and public portals</b><span>Applications, staff queues, fees, decisions</span></div></li>
+        <li><span class="c">SYS-04</span><div><b>Reservations, schedules, and memberships</b><span>Bookings, shifts, seasons, members, dues</span></div></li>
+        <li><span class="c">SYS-05</span><div><b>Small business tools</b><span>Estimates and invoices sent from a phone</span></div></li>
+        <li><span class="c">SYS-06</span><div><b>Your idea, built and licensed</b><span>The platform, publishing, and licensing terms</span></div></li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2>How we work</h2>
+      <ul class="habits">
+        <li><b>A one-page charter first:</b> the objective, the definition of done, a fixed price, and the dates.</li>
+        <li><b>A written status every week:</b> schedule, budget, and whether we need help.</li>
+        <li><b>An after-action review at the end,</b> shared with the customer.</li>
+        <li><b>The customer owns their records.</b></li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2>Past performance</h2>
+      <div class="perf">
+        <div><b>IntelliSafe</b><i>Customer product</i>
+          <p>Built for IntelliSafe Systems LLC; owned and licensed by TSS. Annual OSHA training in nineteen modules, eight-section incident reports, and site inspections for public works crews.</p></div>
+        <div><b>Phantom Soldier</b><i>Pro bono</i>
+          <p>The system behind phantomsoldier.org, built and run at no charge for Project Veteran Overwatch, which owns it.</p></div>
+        <div><b>Our own products</b>
+          <p>Billhead, Part 107 Prep, and Witch Card.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="side">
+    <dl>
+      <div><dt>Legal name</dt><dd>Tompkins Software Systems LLC (TSS)</dd></div>
+      <div><dt>Entity</dt><dd>Limited liability company, organized October 21, 2026</dd></div>
+      <div><dt>Ownership</dt><dd>100 percent veteran-owned</dd></div>
+      <div><dt>UEI</dt><dd class="big">Q4ZRPVYJ5GH9</dd></div>
+      <div><dt>SAM.gov and CAGE</dt><dd>Registration in progress; CAGE code pending</dd></div>
+      <div><dt>NAICS</dt><dd class="naics"><b>541512</b><span>Computer systems design services</span><b>541511</b><span>Custom computer programming services</span><b>513210</b><span>Software publishers</span></dd></div>
+      <div><dt>Certifications</dt><dd>Applying for state veteran-owned certification and SBA VetCert. We claim none we do not hold.</dd></div>
+      <div><dt>Buying</dt><dd>Purchase orders, net 30. Card or invoice. Fixed-price contracts. Your vendor forms.</dd></div>
+      <div><dt>On request</dt><dd>W-9, certificate of good standing, Articles of Organization</dd></div>
+    </dl>
+    <div class="contact">
+      <p class="ck">Contact</p>
+      <a href="mailto:admin@tompkinssoftwaresystems.com">admin@tompkinssoftwaresystems.com</a>
+      <a href="https://tompkinssoftwaresystems.com/">tompkinssoftwaresystems.com</a>
+    </div>
+  </aside>
+</main>
+
+<footer class="foot"><span>TSS / Capability statement</span><span>Revised December 2026</span></footer>
+</body>
+</html>

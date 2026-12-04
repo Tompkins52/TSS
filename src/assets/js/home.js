@@ -1066,7 +1066,7 @@
   window.addEventListener("resize", fitScreen);
   setInterval(function () { var c = screen.querySelector(".real [data-clock]"); if (c) c.textContent = clock(); }, 30000);
 
-  // Start from this: opens the contact page with the message drafted.
+  // Start from this: opens Start a build with this sample picked and the message drafted.
   startForm.addEventListener("submit", function (e) {
     e.preventDefault();
     var a = current(), need = needEl.value.trim();
@@ -1076,7 +1076,7 @@
     if (t.layout !== (lk.layout || "classic")) parts.push(find(LAYOUTS, t.layout).label.toLowerCase() + " layout");
     var look = parts.length ? " Look: " + parts.join(", ") + "." : "";
     var draft = "I tried the " + a.kind.toLowerCase() + " sample for " + a.label.toLowerCase() + " on your site." + look + (need ? " Our version would need: " + need : " Here is what we need: ");
-    window.location.href = startForm.getAttribute("action") + "?topic=" + a.topic + "&draft=" + encodeURIComponent(draft);
+    window.location.href = startForm.getAttribute("action") + "?for=" + a.id + "&topic=" + a.topic + "&draft=" + encodeURIComponent(draft);
   });
 
   // The map drifts as the page scrolls. (The headline arrives a word at a time through site.js.)

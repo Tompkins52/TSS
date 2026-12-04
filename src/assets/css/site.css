@@ -637,3 +637,49 @@ main { flex: 1 0 auto; }
   .band-dark h1 { color: #000; }
   a { color: #000; text-decoration: none; }
 }
+
+/* ======================================================================
+   December 2026: spec labels, the motion switch, and forms that send
+   ====================================================================== */
+/* Mono for labels: JetBrains Mono (SIL OFL), already on the site for the sample apps */
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/picker/jetbrainsmono-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/picker/jetbrainsmono-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+:root { --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; }
+.mlabel { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* The motion switch: an icon in the bar on wide screens, a full row in the phone menu */
+.calm-toggle {
+  display: flex; align-items: center; gap: 0.6rem; width: 100%;
+  font: inherit; font-weight: 500; color: var(--ink); background: transparent; cursor: pointer; text-align: left;
+  border: 0; border-bottom: 1px solid var(--stone-200); padding: 0.8rem 0;
+}
+.calm-toggle svg { flex: none; }
+.calm-toggle .cf { display: none; }
+.calm-toggle[aria-pressed="true"] .cw { display: none; }
+.calm-toggle[aria-pressed="true"] .cf { display: inline; }
+.calm-toggle[aria-pressed="true"] { color: var(--blue-700); }
+.calm-toggle:focus-visible { outline: 2px solid var(--blue-500); outline-offset: 2px; }
+@media (min-width: 880px) {
+  .site-nav li.nav-calm { margin-left: -0.3rem; }
+  .calm-toggle { width: 36px; height: 36px; padding: 0; justify-content: center; border: 1.5px solid var(--stone-300); border-radius: 999px; color: var(--muted); }
+  .calm-toggle:hover { border-color: var(--blue-500); color: var(--blue-700); }
+  .calm-toggle .calm-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .calm-toggle[aria-pressed="true"] { background: var(--blue-50); border-color: var(--blue-600); }
+}
+body.home .calm-toggle { color: var(--text-on-dark); border-bottom-color: var(--table-rule); }
+@media (min-width: 880px) {
+  body.home .calm-toggle { border-color: rgba(243, 244, 238, 0.35); color: var(--muted-on-dark); }
+  body.home .calm-toggle:hover { border-color: var(--sky-400); color: #fff; }
+  body.home .calm-toggle[aria-pressed="true"] { background: rgba(41, 185, 239, 0.16); border-color: var(--sky-400); color: #fff; }
+}
+/* Motion off by choice: the same as the phone's reduce-motion setting */
+html[data-calm] { scroll-behavior: auto; }
+html[data-calm] *, html[data-calm] *::before, html[data-calm] *::after { transition: none !important; animation: none !important; }
+html[data-calm]::view-transition-old(root), html[data-calm]::view-transition-new(root) { animation: none; }
+
+/* Forms with no server behind them yet hand the message to the visitor's email app */
+.compose { margin-top: 1rem; padding: 1rem; border: 1px solid var(--stone-300); border-radius: var(--radius-lg); background: var(--surface); }
+.compose p { margin: 0 0 0.6rem; }
+.compose textarea { width: 100%; min-height: 10rem; font: 0.86rem/1.5 var(--font-mono); padding: 0.7rem; border: 1px solid var(--stone-300); border-radius: var(--radius); background: var(--paper); color: var(--ink); resize: vertical; }
+.compose .actions { margin-top: 0.7rem; }

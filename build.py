@@ -146,6 +146,8 @@ def main():
                 "body_class": meta.get("body_class", ""),
                 "revision": revision,
                 "go": html.escape(meta.get("go", ""), quote=True),
+                # The link preview picture: "og_image: assets/img/og/name.png", else the site's own.
+                "og_image": base + meta.get("og_image", "assets/img/og-image.png"),
             }
             footer = foot_min_t if meta.get("footer") == "minimal" else foot_t
             page = mark_active_nav(render(head_t, values), meta.get("nav")) + render(body, values) + render(footer, values)

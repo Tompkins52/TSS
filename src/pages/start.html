@@ -1,0 +1,125 @@
+<!--
+title: Start a build
+description: Tell TSS what needs to work. Two minutes of questions, a reply within about three business days, then a thirty-minute call and a one-page charter.
+nav: start
+priority: 0.9
+styles: assets/css/build.css
+og_image: assets/img/og/start.jpg
+-->
+<section class="page-head band-dark on-dark start-head">
+  <div class="wrap">
+    <span class="eyebrow">Start a build</span>
+    <h1>Tell us what needs to work.</h1>
+    <p class="lede">Two minutes of questions. We usually reply within three business days, and the first step is a thirty-minute call. Nothing gets built until you approve a one-page charter with a fixed price and a date.</p>
+  </div>
+</section>
+
+<section class="section intake-sec">
+  <div class="wrap intake-grid">
+    <div class="intake-col">
+      <form class="intake" data-form="start" data-compose data-subject="Build request" novalidate>
+        <fieldset class="q">
+          <legend><span class="qn">01</span> Who is it for?</legend>
+          <div class="chips">
+            <label><input type="radio" name="for" value="Public works" data-id="works"><span>Public works</span></label>
+            <label><input type="radio" name="for" value="Local government" data-id="gov"><span>Local government</span></label>
+            <label><input type="radio" name="for" value="Federal or state agency" data-id="fed"><span>Federal or state agency</span></label>
+            <label><input type="radio" name="for" value="Park district" data-id="park"><span>Park district</span></label>
+            <label><input type="radio" name="for" value="Small business" data-id="biz"><span>Small business</span></label>
+            <label><input type="radio" name="for" value="Nonprofit" data-id="np"><span>Nonprofit</span></label>
+            <label><input type="radio" name="for" value="Learning or training" data-id="learn"><span>Learning or training</span></label>
+            <label><input type="radio" name="for" value="Fleet or trucking" data-id="fleet"><span>Fleet or trucking</span></label>
+            <label><input type="radio" name="for" value="Property or HOA" data-id="hoa"><span>Property or HOA</span></label>
+            <label><input type="radio" name="for" value="Membership organization" data-id="club"><span>Membership organization</span></label>
+            <label><input type="radio" name="for" value="Sports league" data-id="league"><span>Sports league</span></label>
+            <label><input type="radio" name="for" value="My own idea" data-id="idea"><span>My own idea</span></label>
+            <label><input type="radio" name="for" value="Something else" data-id="other"><span>Something else</span></label>
+          </div>
+        </fieldset>
+
+        <div class="q">
+          <label for="i-need"><span class="qn">02</span> What should it do?</label>
+          <textarea id="i-need" name="need" rows="5" required placeholder="For example: residents report potholes from their phones, and the crew works from one list."></textarea>
+        </div>
+
+        <fieldset class="q">
+          <legend><span class="qn">03</span> Who will use it?</legend>
+          <div class="chips">
+            <label><input type="checkbox" name="users" value="Crews in the field"><span>Crews in the field</span></label>
+            <label><input type="checkbox" name="users" value="Office staff"><span>Office staff</span></label>
+            <label><input type="checkbox" name="users" value="The public"><span>The public</span></label>
+            <label><input type="checkbox" name="users" value="Customers"><span>Customers</span></label>
+            <label><input type="checkbox" name="users" value="Members"><span>Members</span></label>
+            <label><input type="checkbox" name="users" value="Students or trainees"><span>Students or trainees</span></label>
+            <label><input type="checkbox" name="users" value="Volunteers"><span>Volunteers</span></label>
+          </div>
+        </fieldset>
+
+        <div class="q q-two">
+          <div>
+            <label for="i-size"><span class="qn">04</span> How many people?</label>
+            <select id="i-size" name="size">
+              <option value="">Choose one</option>
+              <option>Under 10</option>
+              <option>10 to 50</option>
+              <option>50 to 250</option>
+              <option>More than 250</option>
+            </select>
+          </div>
+          <div>
+            <label for="i-when"><span class="qn">05</span> When do you need it?</label>
+            <select id="i-when" name="when">
+              <option value="">Choose one</option>
+              <option>Within a month</option>
+              <option>In one to three months</option>
+              <option>In three to six months</option>
+              <option>Just exploring</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q">
+          <label for="i-with"><span class="qn">06</span> Anything it has to work with? <span class="opt">Optional</span></label>
+          <input type="text" id="i-with" name="with" placeholder="For example: the spreadsheet you use now, a payment processor, your maps">
+        </div>
+
+        <div class="q q-three">
+          <div>
+            <label for="i-name"><span class="qn">07</span> Your name</label>
+            <input type="text" id="i-name" name="name" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="i-email">Email address</label>
+            <input type="email" id="i-email" name="email" autocomplete="email" required>
+          </div>
+          <div>
+            <label for="i-org">Organization <span class="opt">Optional</span></label>
+            <input type="text" id="i-org" name="organization" autocomplete="organization">
+          </div>
+        </div>
+
+        <p class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+        <div class="send-row">
+          <button class="btn btn-primary" type="submit">Send it</button>
+          <p class="send-note">Send opens your email app with your answers written out, addressed to <a href="mailto:admin@tompkinssoftwaresystems.com">admin@tompkinssoftwaresystems.com</a>.</p>
+        </div>
+        <p class="form-status" role="status" aria-live="polite" hidden></p>
+      </form>
+    </div>
+
+    <aside class="next-steps" aria-labelledby="next-title">
+      <h2 id="next-title" class="mlabel">What happens next</h2>
+      <ol class="next-list">
+        <li><b>We read it.</b> And reply, usually within three business days.</li>
+        <li><b>One conversation.</b> Thirty minutes about the problem. No slides.</li>
+        <li><b>One page.</b> What we build, what done looks like, a fixed price, and a date. You approve it first.</li>
+        <li><b>One update a week.</b> Two minutes to read, until it ships. Then a written review of what we would do differently.</li>
+      </ol>
+      <div class="next-more">
+        <p><b>Buying for a public agency?</b> See <a href="{{root}}customers.html#how-to-buy">how to buy</a>, or download the <a href="{{root}}assets/docs/tss-capability-statement.pdf">capability statement</a> (PDF, one page). Purchase orders accepted.</p>
+        <p><b>Want to see one first?</b> <a href="{{root}}try/">Use a sample app</a>: eleven of them, one for each kind of organization we build for.</p>
+        <p><b>Not a build?</b> Support, paperwork, or anything else: <a href="{{root}}contact.html">contact us</a>.</p>
+      </div>
+    </aside>
+  </div>
+</section>

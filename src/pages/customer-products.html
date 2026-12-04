@@ -3,7 +3,8 @@ title: Customer products
 description: Systems TSS builds for customers under their name: IntelliSafe, and Phantom Soldier for Project Veteran Overwatch. How a build starts.
 nav: customer
 priority: 0.9
-styles: assets/css/home.css, assets/css/family.css
+styles: assets/css/home.css, assets/css/family.css, assets/css/build.css
+og_image: assets/img/og/customer-products.jpg
 -->
 <section class="page-head band-dark on-dark">
   <div class="wrap">
@@ -13,36 +14,57 @@ styles: assets/css/home.css, assets/css/family.css
   </div>
 </section>
 
-<section class="built">
+<section class="built cases">
   <div class="wrap">
-    <h2 class="visually-hidden">The systems</h2>
-    <article class="prod prod-row" id="intellisafe">
-      <a class="shot" href="{{root}}products/intellisafe.html" aria-label="IntelliSafe, product page">
-        <img src="{{root}}assets/img/products/safe-training.webp" alt="IntelliSafe: the training dashboard with nineteen modules and their status" width="1100" height="687">
-        <img class="ph" src="{{root}}assets/img/products/safe-phone.webp" alt="" width="390" height="844">
-      </a>
-      <div class="prod-copy">
-        <div class="status"><span class="badge badge-ok">Available</span><span class="badge">Built for IntelliSafe Systems LLC</span></div>
-        <h3><a href="{{root}}products/intellisafe.html">IntelliSafe</a></h3>
-        <p>OSHA training, incident reports, and site inspections for public works crews. Built for IntelliSafe Systems LLC and licensed by TSS.</p>
-        <p><strong>For:</strong> public works directors, safety managers, and supervisors.</p>
-        <div class="actions"><a class="btn btn-primary btn-small" href="{{root}}products/intellisafe.html">Product page</a><a class="btn btn-outline btn-small" href="{{root}}intellisafe/">Open IntelliSafe</a></div>
+    <h2 class="visually-hidden">The systems, as case studies</h2>
+    <article class="case" id="intellisafe">
+      <div class="case-media" data-seen>
+        <a class="shot" href="{{root}}products/intellisafe.html" aria-label="IntelliSafe, product page">
+          <img src="{{root}}assets/img/products/safe-training.webp" alt="IntelliSafe: the training dashboard with nineteen modules and their status" width="1100" height="687">
+          <img class="ph" src="{{root}}assets/img/products/safe-phone.webp" alt="" width="390" height="844">
+        </a>
+      </div>
+      <div class="case-body">
+        <div class="case-head">
+          <div class="status"><span class="badge badge-ok">Available</span><span class="badge">Built for IntelliSafe Systems LLC</span><span class="badge">Owned and licensed by TSS</span></div>
+          <h3><a href="{{root}}products/intellisafe.html">IntelliSafe</a></h3>
+        </div>
+        <div class="case-part"><span class="mlabel">The problem</span><p>Most departments prove annual safety training with sign-in sheets in a binder. Signatures go missing, a crew out sick means a redo, and an overdue certificate turns up as a surprise.</p></div>
+        <div class="case-part"><span class="mlabel">What we built</span><p>One record for the whole department: training modules with a quiz and a certificate each, reminders that reach supervision, an incident report with diagrams and signed statements, and site inspections with every item tied to its OSHA reference. It runs in the browser with nothing to install, or on the department's own server.</p></div>
+        <ul class="case-nums" aria-label="IntelliSafe by the numbers">
+          <li><b>19</b><span>training modules, each with a quiz and a certificate</span></li>
+          <li><b>8</b><span>sections in every incident report</span></li>
+          <li><b>2</b><span>editions: in the browser, or self-hosted</span></li>
+          <li><b>Yours</b><span>the data lives with the department, never with us</span></li>
+        </ul>
+        <div class="actions"><a class="btn btn-primary btn-small" href="{{root}}products/intellisafe.html">The full story</a><a class="btn btn-outline btn-small" href="{{root}}intellisafe/">Open IntelliSafe</a></div>
       </div>
     </article>
 
-    <article class="prod prod-row flip" id="phantom-soldier">
-      <a class="shot" href="{{root}}products/phantom-soldier.html" aria-label="Phantom Soldier, what we built">
-        <img src="{{root}}assets/img/products/ps-home.webp" alt="The phantomsoldier.org home page" width="1100" height="687" loading="lazy">
-      </a>
-      <div class="prod-copy">
-        <div class="status"><span class="badge badge-ok">Live</span><span class="badge badge-brass">Pro bono</span><span class="badge">Built for Project Veteran Overwatch</span></div>
-        <h3><a href="{{root}}products/phantom-soldier.html">Phantom Soldier</a></h3>
-        <p>Veteran stories, told as songs and released under the Phantom Soldier name, never the veteran's. We built phantomsoldier.org and the system behind it, and keep it running.</p>
+    <article class="case flip" id="phantom-soldier">
+      <div class="case-media" data-seen>
+        <a class="shot" href="{{root}}products/phantom-soldier.html" aria-label="Phantom Soldier, what we built">
+          <img src="{{root}}assets/img/products/ps-home.webp" alt="The phantomsoldier.org home page" width="1100" height="687" loading="lazy">
+        </a>
+      </div>
+      <div class="case-body">
+        <div class="case-head">
+          <div class="status"><span class="badge badge-ok">Live</span><span class="badge badge-brass">Pro bono</span><span class="badge">Built for Project Veteran Overwatch</span></div>
+          <h3><a href="{{root}}products/phantom-soldier.html">Phantom Soldier</a></h3>
+        </div>
+        <div class="case-part"><span class="mlabel">The problem</span><p>Most veterans have one story they have told maybe twice, and a dozen they have never told at all. Project Veteran Overwatch wanted a way for those stories to come out as songs, released under the Phantom Soldier name, never the veteran's.</p></div>
+        <div class="case-part"><span class="mlabel">What we built</span><p>The whole system behind phantomsoldier.org: a page for every song with the story behind it, an intake form that asks for an email and the story and nothing else required, plain-language steps, a finder for Veterans Service Officers rebuilt every month from the VA's list, and printable flyers. Fast on a phone, with no accounts and no tracking.</p></div>
+        <ul class="case-nums" aria-label="Phantom Soldier by the numbers">
+          <li><b>2</b><span>things the intake form requires: an email and the story</span></li>
+          <li><b>$0</b><span>cost to the veteran</span></li>
+          <li><b>0</b><span>accounts, and no tracking</span></li>
+          <li><b>Monthly</b><span>the officer finder rebuilds itself from the VA's list</span></li>
+        </ul>
         <div class="np-note">
           <h4>The nonprofit side</h4>
           <p>Project Veteran Overwatch offers it free to the veteran and puts everything the music earns toward veteran suicide prevention. PVO, which is pursuing 501(c)(3) status, is separate from us and owns the site and the music. We work at no charge. It is storytelling, not clinical care.</p>
         </div>
-        <div class="actions"><a class="btn btn-primary btn-small" href="{{root}}products/phantom-soldier.html">What we built</a><a class="btn btn-outline btn-small" href="https://phantomsoldier.org/" rel="noopener">Visit phantomsoldier.org</a></div>
+        <div class="actions"><a class="btn btn-primary btn-small" href="{{root}}products/phantom-soldier.html">The full story</a><a class="btn btn-outline btn-small" href="https://phantomsoldier.org/" rel="noopener">Visit phantomsoldier.org</a></div>
       </div>
     </article>
   </div>
@@ -69,7 +91,7 @@ styles: assets/css/home.css, assets/css/family.css
           <li><a href="{{root}}try/">Try a sample app</a> built for your kind of organization.</li>
           <li><a href="{{root}}customers.html#how-to-buy">How to buy</a>: purchase orders accepted, W-9 on request.</li>
         </ul>
-        <div class="actions"><a class="btn btn-primary btn-small" href="{{root}}contact.html?topic=build">Start a conversation</a></div>
+        <div class="actions"><a class="btn btn-primary btn-small" href="{{root}}start.html">Start a build</a></div>
       </div>
     </aside>
   </div>
