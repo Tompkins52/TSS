@@ -2,6 +2,12 @@
 (function () {
   "use strict";
 
+  /* Motion can be turned down from the header (the "Reduce motion" switch); it is kept in this
+     browser and set on <html data-calm> before the page paints (see head.html). */
+  var calmOn = function () { return document.documentElement.hasAttribute("data-calm"); };
+  var motionOff = function () { return calmOn() || !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); };
+  var TO = "admin@tompkinssoftwaresystems.com";
+
   /* ---- Configuration -------------------------------------------------------
      Set these when the mailing list and contact form providers are chosen.
      Leave them empty and the forms explain that the channel is not open yet.
@@ -48,6 +54,21 @@
       status.hidden = false;
     }
 
+    if (!endpoint && form.hasAttribute("data-compose")) {
+      // No server yet: write the email for the visitor and open their email app with it,
+      // and show the same text with a copy button in case no email app opens.
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var hp = form.querySelector(".hp input");
+        if (hp && hp.value) return;
+        if (form.checkValidity && !form.checkValidity()) { if (form.reportValidity) form.reportValidity(); return; }
+        var mail = composeMail(form);
+        showCompose(form, mail);
+        var body = mail.body.length > 1800 ? mail.body.slice(0, 1800) + "\n\n(The rest did not fit. It is on the page to copy.)" : mail.body;
+        window.location.href = "mailto:" + TO + "?subject=" + encodeURIComponent(mail.subject) + "&body=" + encodeURIComponent(body);
+      });
+      return;
+    }
     if (!endpoint) {
       // Channel not open yet: keep the form visible so the page reads correctly,
       // but do not pretend to send anything.
@@ -77,6 +98,56 @@
     });
   }
 
+  // The email a form turns into: one "Question: answer" line per field, in the order asked.
+  function labelFor(el) {
+    var lab = el.id && el.form.querySelector('label[for="' + el.id + '"]');
+    var t = lab ? lab.textContent : (el.getAttribute("aria-label") || el.name);
+    return t.replace(/\(optional\)|Optional/gi, "").replace(/^\s*\d+\s*/, "").replace(/\s+/g, " ").trim();
+  }
+  function composeMail(form) {
+    var lines = [], seen = {}, who = "";
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name || el.closest(".hp") || el.type === "submit" || el.type === "button" || seen[el.name]) return;
+      var label, value;
+      if (el.type === "radio" || el.type === "checkbox") {
+        seen[el.name] = true;
+        var group = form.querySelectorAll('input[name="' + el.name + '"]:checked');
+        var fs = el.closest("fieldset"), lg = fs && fs.querySelector("legend");
+        label = lg ? lg.textContent.replace(/^\s*\d+\s*/, "").replace(/\s+/g, " ").trim() : el.name;
+        value = Array.prototype.map.call(group, function (g) { return g.value; }).join(", ");
+      } else {
+        label = labelFor(el); value = (el.value || "").trim();
+      }
+      if (!value) return;
+      if (el.name === "organization" && value) who = value;
+      if (el.name === "name" && value && !who) who = value;
+      lines.push(label + ": " + (value.indexOf("\n") >= 0 ? "\n" + value : value));
+    });
+    var subject = (form.getAttribute("data-subject") || "A message from the TSS site") + (who ? ", " + who : "");
+    return { subject: subject, body: lines.join("\n\n") + "\n\n(Sent from " + location.hostname + location.pathname + ")" };
+  }
+  function showCompose(form, mail) {
+    var box = form.parentNode.querySelector(".compose");
+    if (!box) { box = document.createElement("div"); box.className = "compose"; form.parentNode.insertBefore(box, form.nextSibling); }
+    box.innerHTML = "";
+    var p = document.createElement("p");
+    p.innerHTML = "<strong>Your email app should open with this filled in. Press Send there.</strong> If nothing opened, copy it and send it to <a href=\"mailto:" + TO + "\">" + TO + "</a>.";
+    var ta = document.createElement("textarea"); ta.readOnly = true; ta.value = "Subject: " + mail.subject + "\n\n" + mail.body; ta.setAttribute("aria-label", "Your message, ready to copy");
+    var row = document.createElement("div"); row.className = "actions";
+    var copy = document.createElement("button"); copy.type = "button"; copy.className = "btn btn-primary btn-small"; copy.textContent = "Copy it";
+    copy.addEventListener("click", function () {
+      var done = function () { copy.textContent = "Copied"; setTimeout(function () { copy.textContent = "Copy it"; }, 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, function () { ta.select(); document.execCommand("copy"); done(); });
+      else { ta.select(); document.execCommand("copy"); done(); }
+    });
+    var again = document.createElement("a"); again.className = "btn btn-outline btn-small"; again.textContent = "Open my email app again";
+    again.href = "mailto:" + TO + "?subject=" + encodeURIComponent(mail.subject) + "&body=" + encodeURIComponent(mail.body.slice(0, 1800));
+    row.appendChild(copy); row.appendChild(again);
+    box.appendChild(p); box.appendChild(ta); box.appendChild(row);
+    box.setAttribute("tabindex", "-1"); box.focus({ preventScroll: true });
+    box.scrollIntoView({ block: "nearest", behavior: motionOff() ? "auto" : "smooth" });
+  }
+
   // A page can carry more than one newsletter form (a family page, and a planned app's card).
   Array.prototype.forEach.call(document.querySelectorAll("form[data-form=newsletter]"), function (f) {
     wireForm(
@@ -86,6 +157,7 @@
       "Thanks. Check your inbox for a confirmation email."
     );
   });
+  wireForm(document.querySelector("form[data-form=start]"), CONTACT_ENDPOINT, "", "Thanks. We read every request and usually reply within three business days.");
   wireForm(
     document.querySelector("form[data-form=contact]"),
     CONTACT_ENDPOINT,
@@ -108,11 +180,21 @@
     if (draft && msg) msg.style.minHeight = "16rem";
   }
 
+  /* ---- Start a build: filled in from a sample app on the Try page (?for=works&draft=...) ---- */
+  var startForm = document.querySelector("form[data-form=start]");
+  if (startForm && window.URLSearchParams) {
+    var sp = new URLSearchParams(window.location.search);
+    var forId = sp.get("for") || (sp.get("topic") === "idea" ? "idea" : ""), sDraft = sp.get("draft");
+    if (forId) { var r = startForm.querySelector('input[name="for"][data-id="' + forId + '"]'); if (r) r.checked = true; }
+    var need = startForm.querySelector("textarea[name=need]");
+    if (sDraft && need && !need.value) need.value = sDraft;
+  }
+
   /* ---- Motion: things fade in as they arrive and out as they leave; the map drifts; a reading line ---- */
   // On touch phones the fade-ins and the parallax stay off (site.css shows everything at once), so
   // nothing moves inside the page while a swipe moves the page; the reading line stays.
   var onScrollHooks = [];
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduceMotion = motionOff();
   var touchPhone = window.matchMedia && window.matchMedia("(max-width: 879px) and (hover: none) and (pointer: coarse)").matches;
   if (!reduceMotion && !touchPhone) {
     var REVEAL = ".card, .feat-grid > li, .values > li, .sectors > li, .screens-grid figure, .checklist > li, .sidebar-note, .facts dl > div, .section-head, .demo-copy, .demo .panel, .phero-shots, .phero-phones, .grp, .how-list > li, .prose > h2, .callout, .spec, .fam-rules > li, .fam-where dl > div";
@@ -134,6 +216,7 @@
 
     var bands = document.querySelectorAll(".band-dark");
     var parallax = function () {
+      if (calmOn()) return;
       Array.prototype.forEach.call(bands, function (b) { var r = b.getBoundingClientRect(); if (r.bottom > 0 && r.top < window.innerHeight) b.style.setProperty("--py", Math.round((r.top - window.innerHeight / 2) * -0.12) + "px"); });
     };
     onScrollHooks.push(parallax);
@@ -164,7 +247,7 @@
   }
 
   /* ---- Headlines marked data-words arrive a word at a time (the home page, the sample apps) ---- */
-  if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+  if (!motionOff()) {
     Array.prototype.forEach.call(document.querySelectorAll("[data-words]"), function (el) {
       var n = 0;
       function split(text, into) {
@@ -186,7 +269,7 @@
   Array.prototype.forEach.call(document.querySelectorAll(".swipe"), function (row) {
     var items = Array.prototype.filter.call(row.children, function (c) { return c.nodeType === 1; });
     if (items.length < 2) return;
-    var smooth = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var smooth = !motionOff();
     var dots = document.createElement("div");
     dots.className = "swipe-dots";
     var pad = function () { return parseFloat(getComputedStyle(row).paddingLeft) || 0; };
@@ -245,6 +328,25 @@
     var onFold = function (e) { fold(e.matches); };
     if (phoneFoot.addEventListener) phoneFoot.addEventListener("change", onFold); else if (phoneFoot.addListener) phoneFoot.addListener(onFold);
   }
+
+  /* ---- The motion switch in the header ---- */
+  var calmBtns = document.querySelectorAll("[data-calm-toggle]");
+  var paintCalm = function () { Array.prototype.forEach.call(calmBtns, function (b) { b.setAttribute("aria-pressed", calmOn() ? "true" : "false"); }); };
+  paintCalm();
+  Array.prototype.forEach.call(calmBtns, function (b) {
+    b.addEventListener("click", function () {
+      var on = !calmOn();
+      if (on) document.documentElement.setAttribute("data-calm", ""); else document.documentElement.removeAttribute("data-calm");
+      try { localStorage.setItem("tss-calm", on ? "1" : "0"); } catch (e) {}
+      paintCalm();
+      if (on) {
+        Array.prototype.forEach.call(document.querySelectorAll(".rv"), function (el) { el.classList.add("in"); });
+        Array.prototype.forEach.call(document.querySelectorAll(".band-dark"), function (el) { el.style.removeProperty("--py"); });
+      }
+      document.dispatchEvent(new CustomEvent("tss:calm", { detail: on }));
+    });
+  });
+  window.TSS = { motionOff: motionOff };
 
   /* ---- Footer year ----------------------------------------------------------- */
   var year = document.querySelector("[data-year]");

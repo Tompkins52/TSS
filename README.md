@@ -12,13 +12,18 @@ src/
   pages/products/ one page per product
   pages/upfront/, pages/pass-muster/  the product family pages (one folder per family)
   pages/products.html           Our products (the families, plus Witch Card)
-  pages/customer-products.html  Customer products (IntelliSafe, Phantom Soldier) and how a build works
+  pages/customer-products.html  Customer products (IntelliSafe, Phantom Soldier) as case studies, and how a build works
+  pages/services.html           What we build: the six kinds of systems (SYS-01 to SYS-06)
+  pages/start.html              Start a build: the intake form
+  pages/try/                    the eleven sample apps
   partials/       head.html (doctype, head, header, nav) and footer.html
   assets/         css, js, fonts, img (img/products holds the product screens,
                   img/families the family marks; css/family.css the family styles)
   static/         files copied to the site root as is (manifest, .nojekyll)
 build.py          assembles src/ into dist/ and writes sitemap.xml and robots.txt
 tools/refresh_screens.py      captures the product screens from the live products
+tools/og/                     draws the link preview pictures (src/assets/img/og/)
+tools/capability/             the capability statement source and the script that renders its PDF
 .github/workflows/pages.yml   builds and deploys to GitHub Pages on every push to main
 .github/workflows/screens.yml refreshes the product screens once a day
 ```
@@ -34,13 +39,19 @@ priority: 0.8         sitemap priority (optional)
 -->
 ```
 
-Optional keys: `body_class` (a class on `<body>`, the home page uses `home`), `styles` and `scripts` (comma-separated files under the site root, loaded on that page only), `redirect` (the page has moved; sends visitors on and stays out of the sitemap), and `noindex`.
+Optional keys: `body_class` (a class on `<body>`, the home page uses `home`), `styles` and `scripts` (comma-separated files under the site root, loaded on that page only), `og_image` (the page's own link preview picture, under the site root; pages without one use `assets/img/og-image.png`), `redirect` (the page has moved; sends visitors on and stays out of the sitemap), and `noindex`.
 
 Inside a page, write `{{root}}` in front of any link to another page or asset (`{{root}}about.html`, `{{root}}assets/img/mark.svg`). The build replaces it with the right relative prefix, so pages in subfolders work and the site runs from a subpath or a root domain without changes.
 
 ## The home page
 
-The home page opens by saying what the company does: we make our own apps, and we build software for partners under their name (`.intro`, with two doors to Our products and Customer products). Then 01 Our products (a card for each family, and "Also from TSS"), 02 Customer products, 03 How a build goes, 04 Try it (the sample apps below), the veteran-owned band, Latest, and the newsletter. It lives in three files: `src/pages/index.html` (markup), `src/assets/css/home.css` (styles), and `src/assets/js/home.js` (behavior). Nothing is sent anywhere; everything runs in the visitor's browser and is gone when the tab closes.
+The home page opens with the stage: a sample system that builds itself. The TSS shield flies in and lands in the window's title bar, the app is drawn as a blueprint on a dark grid, its parts arrive in order, the counters count up, and the window goes Live. Four scenes take turns every 6.4 seconds (work orders for public works, a permit desk, park district reservations, and an estimate for a small business), each in one of the Try page's palettes, with tabs to pick one, a pause button, and a "Use this one" link to the same app on the Try page. It pauses when it is off screen or the tab is hidden, and tilts toward a mouse pointer. Then 01 What we build (the six kinds of systems), 02 How a build goes (a scroll story on wide screens: the track pins, and the four steps, the papers, and a week counter advance as the visitor scrolls), 03 Our products and Also from TSS, 04 Customer products, 05 Try it, the veteran-owned band with the capability statement, and a light Start a build band before the footer. Phones get one section per screen.
+
+It lives in `src/pages/index.html` (markup; the work orders scene is written in the page so it shows without script), `src/assets/css/home.css` (styles), and `src/assets/js/stage.js` (the stage and the How a build goes story). The other scenes are HTML strings in `SCENES` at the top of `stage.js`. The apps are drawn at a fixed 560 by 350 pixels (340 by 230 below 470 pixels of screen width) and scaled to the window with `--k`; parts marked `data-b` are measured and drawn as the blueprint. Nothing is sent anywhere.
+
+## The sample apps (try/)
+
+The Try page (`src/pages/try/index.html`, with `home.js` and `sfx.js`) holds the eleven working sample apps. Everything runs in the visitor's browser and is gone when the tab closes.
 
 - **Eleven sample apps** (`#try`). The visitor picks who they are and gets a working sample app in a device frame: work orders (public works), a permit desk (local government), reservations with a conflict check (park district), an estimate builder (small business), pre-trip inspections (fleet and trucking), resident requests, dues, and notices (property and HOAs), volunteer shifts (nonprofit), members, renewals, and events (membership organization), a season scheduler with standings (sports league), a course player with a quiz and a certificate (learning platform), and a licensing console (my own idea). Each app is an object in `home.js` with `views`, `init` (the sample data), `render`, `act` (clicks and form submits), and optionally `live` (inputs that update numbers without redrawing). The shell at the bottom of the file draws the top bar, the side navigation or phone tabs, and the main area, and wires events by delegation. Exports are real CSV and SVG downloads built in the browser.
 - **Each app has its own look.** Every audience in `AUD` carries a `look` (palette, font, layout, icon) that the app starts in, so switching apps changes the whole feel. The four layouts in `LAYOUTS` change where the navigation lives and the density and corner radius through CSS variables on `.screen[data-layout]`. On the desktop they are a sidebar (Classic), tabs across the top (Tabs), an icon rail (Compact), and pills (Friendly); on the phone the same four become bottom tabs, a scrolling strip under the title, a menu button with a slide-in drawer, and pills, so the phone has four looks of its own (`data-shell` on `.screen` names the shell actually drawn). Eleven palettes, one per app, in `PALETTES`.
@@ -48,12 +59,18 @@ The home page opens by saying what the company does: we make our own apps, and w
 - **The pickable typefaces** live in `src/assets/fonts/picker/` (Inter, IBM Plex Sans, Atkinson Hyperlegible, Nunito, Barlow, Space Grotesk, Lora, Merriweather, JetBrains Mono; all SIL Open Font License, licenses alongside), subset to Latin at two weights with fontTools. Barlow Semi Condensed (500, 600 and 700) sits beside them for the IntelliSafe page only; it is part of the Barlow project and covered by `OFL-barlow.txt`. They are declared in `home.css` and a font is only downloaded when it is shown. To add one, drop in the two WOFF2 files and the license, add the `@font-face` rules, and add an entry to `FONTS`.
 - **Sound and motion.** `assets/js/sfx.js` makes a handful of small sounds with the Web Audio API (a tick for a view change, a page turn for a new app, a pop for an added item, a stamp for an approval, a chime for an export, a paint splat for a palette) with no audio files. Sound is on in the sample apps until the visitor turns it off with the speaker button, and the choice is kept in that browser; the audio context starts on the first tap. The sample apps are the only place on the site with sound. A palette choice lands on the screen as an animated paint splash (an SVG blob and droplets drawn on the spot). Apps set `st.flash` (a new card), `st.stamp`, `st.chime`, or `st.err` and the shell plays the matching cue and animates the card. Stat tiles count up when a view opens, and a palette choice spreads across the screen from the swatch.
 - **The reveal.** On load and on every switch, the app is drawn twice: the built one, and a blueprint copy (`.plan`) on top that is wiped away left to right with a brass scan line. The blueprint is the same markup with the colors stripped by CSS, so it never needs its own drawing. The headline arrives a word at a time, the contour map (`assets/img/contours.svg`, generated once with marching squares over smooth noise) drifts with the scroll, and section labels and product cards draw in as they enter the viewport. All of it is off for visitors who prefer reduced motion.
-- **Start from this.** The box under the device opens the contact page with the topic and a message prefilled through URL parameters (`?topic=build|idea&draft=...`); `site.js` reads them.
+- **Start from this.** The box under the device opens the Start a build page with the visitor's kind of organization picked and a message prefilled through URL parameters (`?for=<audience>&topic=build|idea&draft=...`); `site.js` reads them.
 - To add an audience, add an entry to `AUD` (label, kind, title, why, ask, hint, topic, app) and a matching radio in `index.html`. To change sample data, edit the `init` function of the app.
+
+## Start a build and the forms
+
+`start.html` asks who the system is for (thirteen chips), what needs to work, who will use it, the size, when it is needed, what it has to work with, and how to reach the visitor. The site has no server, so the contact form and the Start a build form (`data-compose` on the form) write the message out and open it in the visitor's own email app with `mailto:`, addressed to admin@tompkinssoftwaresystems.com. If the email app does not open, the message appears under the form with Copy it and Open my email app again. If a form-to-email service is ever added, its URL goes in `CONTACT_ENDPOINT` in `site.js` and the forms post there instead. The privacy policy says how the forms work.
 
 ## Motion on every page
 
 `site.js` marks cards, list items, section heads, figures, and form groups with `.rv` and toggles `.in` as they enter and leave the viewport, so things fade in as they arrive and out as they go, with a small stagger among siblings. A brass reading line under the header shows how far down the page the visitor is, and the contour map behind every dark band drifts with the scroll (`--py`). Buttons lift, cards lift, nav links underline, and page heads arrive with a short rise. All of it is off for visitors who prefer reduced motion. Product cards and section labels on the home and products pages also get `.seen` once, the first time they come into view, which is what draws them in.
+
+The Reduce motion switch in the header turns motion off on any device, whatever its settings. It sets `data-calm` on `<html>` and keeps the choice in the browser (`localStorage`, key `tss-calm`); a line in the head sets it before the page paints. `window.TSS.motionOff()` is true when either the switch or the system setting asks for less motion, and pressing the switch fires a `tss:calm` event that the stage listens for.
 
 ## The retired Invoice Creator
 
@@ -82,7 +99,7 @@ To add an app to a family: its card goes in the family's block on `products.html
 
 To add a family: give it a class with its own tokens at the top of `src/assets/css/family.css` (copy `.fam-up` and change the values), its mark in `src/assets/img/families/`, and a page in its own folder (`src/pages/<name>/index.html`, with `nav: products`, `styles: home.css, family.css`, and its class in `body_class`). Then add a block on `products.html` (a `.fam-block` with its own `.fam-signup`) and a link in the jump row at the top (`.fam-jump`), a card on the home page (`.fam-card` inside `.fam-duo`; the cards wrap to as many columns as fit), a sheet on the brand page (`.fam-sheet`), and a heading with its apps in the footer's Our products column. Then add its apps as above.
 
-The top navigation is Our products (`nav: products`), Customer products (`nav: customer`, also used by the Who we work with page), About, Updates, Contact, and the newsletter button; the two products pages share a pair of tabs at the top (`.ptabs`). The full navigation shows from 880 pixels up; narrower screens use the menu button. The sample apps are still at `index.html#try`.
+The top navigation is What we build (`nav: services`), Our products (`nav: products`), Customer products (`nav: customer`, also used by the Who we work with page), About, the Reduce motion switch, and the Start a build button (`nav: start`); the two products pages share a pair of tabs at the top (`.ptabs`). Contact, Updates, and the newsletter are in the footer. The full navigation shows from 880 pixels up; narrower screens use the menu button. The sample apps are at `try/`.
 
 ### The screens keep themselves current
 
@@ -129,18 +146,19 @@ Everything below is a placeholder or a decision that is still open. Nothing here
 
 - [ ] **Contact details.** The email address, admin@tompkinssoftwaresystems.com, is published on `src/pages/contact.html`. Add a phone number there when there is one, and add a `.well-known/security.txt` (RFC 9116) with the email address; government buyers look for it.
 - [ ] **Newsletter provider.** Pick a mailing list service that accepts a plain form POST (Buttondown, Mailchimp, and similar all do) and put the form URL in `NEWSLETTER_ENDPOINT` at the top of `src/assets/js/site.js`. Until then the form explains that the list is not open yet.
-- [ ] **Contact form provider.** Same idea: a form-to-email service URL in `CONTACT_ENDPOINT` in `site.js`. The form includes a honeypot field named `website`; configure the service to drop submissions where it is filled in.
+- [ ] **Contact form provider (optional).** The contact and Start a build forms open the visitor's own email app, so nothing is needed. To receive them without the email app, put a form-to-email service URL in `CONTACT_ENDPOINT` in `site.js`. The forms include a honeypot field named `website`; configure the service to drop submissions where it is filled in.
 - [ ] **Confirm every claim on the About, Customers, Veteran-owned, Support, Accessibility, and Phantom Soldier pages** reads the way you want it to. In particular: the response-time commitments on the Support page, the "we plan to apply for state certification" line on the Veteran-owned page, the NAICS codes, and the description of what Tompkins Software Systems does for Project Veteran Overwatch.
 - [ ] **Dates on the Updates page** are month-level for the product releases. Tighten them if you want exact dates.
 - [ ] **App store links.** When Part 107 Prep is live on the App Store and Google Play, add the store badges and links to `src/pages/products/part-107-prep.html` and change its status labels. The privacy policy URL for the store listings is `privacy.html#part-107-prep` and the support URL is `support.html#part-107-prep`. The same goes for Which Card when its store versions are approved: `src/pages/products/which-card.html`, the product cards on `index.html` and `products.html`, `privacy.html#which-card`, and `support.html#which-card`.
 - [ ] **Billhead prices.** Billhead is free during launch; the site states the prices (any invoice under $100 free, first invoice free, 99 cents and $1.99, packs, $99 a year). When payments switch on in the app, change "Free during launch" on `products/billhead.html`, the cards on `index.html` and `products.html`, the Upfront page (`upfront/index.html`, including the price tag in its hero), section 04 of the home page, and the Billhead sections of `privacy.html` and `terms.html`. The store versions, when they exist, get the same badges and links treatment as Part 107 Prep.
-- [ ] **Open Graph image.** `src/assets/img/og-image.png` is the mark on an evergreen field with no text. Fine for launch; a version with the company name can replace it any time.
+- [x] **Link preview pictures.** The main pages have their own (`src/assets/img/og/`, set with `og_image:`); the rest use `src/assets/img/og-image.png`. To redraw them after a headline or a screen changes: build and serve the site, run `python3 tools/og/grab_stage.py /tmp/og http://localhost:8000/`, then `python3 tools/og/make_og.py . /tmp/og src/assets/img/og` (the wording for each picture is in `PAGES` at the top of `make_og.py`).
+- [ ] **Capability statement.** `src/assets/docs/tss-capability-statement.pdf`, one page, rendered from `tools/capability/statement.html` with `python3 tools/capability/render.py`. When the SAM.gov registration is active and the CAGE code is assigned, change that line in `statement.html` (and on the Customers page), render again, and commit the PDF.
 
 ## Brand
 
 Colors, typefaces, and logo usage are documented on the site itself at `brand.html`. The design tokens are the CSS custom properties at the top of `src/assets/css/site.css`; changing a color there changes it everywhere. The logo files in `src/assets/img/` have the type outlined, so they do not depend on the fonts.
 
-The typefaces (Montserrat and Public Sans, with Source Serif 4 kept for the sample apps) are self-hosted under the SIL Open Font License; the license texts are in `src/assets/fonts/`. The nine extra typefaces in `src/assets/fonts/picker/` exist only for the sample apps on the home page. The contour map behind every dark band is `src/assets/img/contours.svg`.
+The typefaces (Montserrat and Public Sans, with Source Serif 4 kept for the sample apps) are self-hosted under the SIL Open Font License; the license texts are in `src/assets/fonts/`. JetBrains Mono, from `src/assets/fonts/picker/`, sets the small labels across the site (`.eyebrow`, `.mlabel`, the system codes); the other typefaces in that folder are for the sample apps. The contour map behind every dark band is `src/assets/img/contours.svg`.
 
 ## Writing rules
 
