@@ -189,6 +189,13 @@
     var need = startForm.querySelector("textarea[name=need]");
     if (sDraft && need && !need.value) need.value = sDraft;
   }
+  // The name typed into the home page's sample ("Put your name on it") waits in this tab for the form
+  if (startForm) {
+    try {
+      var orgField = startForm.querySelector("input[name=organization]"), orgName = sessionStorage.getItem("tss-org");
+      if (orgField && orgName && !orgField.value) orgField.value = orgName;
+    } catch (e) {}
+  }
 
   /* ---- Motion: things fade in as they arrive and out as they leave; the map drifts; a reading line ---- */
   // On touch phones the fade-ins and the parallax stay off (site.css shows everything at once), so

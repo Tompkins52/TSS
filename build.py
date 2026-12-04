@@ -143,11 +143,12 @@ def main():
                 "description": html.escape(meta["description"], quote=True),
                 "extra_head": extra_head,
                 "extra_scripts": extra_scripts,
-                "body_class": meta.get("body_class", ""),
+                # Company pages are drawn dark; a page with its own look says "theme: light".
+                "body_class": (meta.get("body_class", "") + ("" if meta.get("theme") == "light" else " dark")).strip(),
                 "revision": revision,
                 "go": html.escape(meta.get("go", ""), quote=True),
-                # The link preview picture: "og_image: assets/img/og/name.png", else the site's own.
-                "og_image": base + meta.get("og_image", "assets/img/og-image.png"),
+                # The link preview picture: "og_image: assets/img/og/name.jpg", else the site's own.
+                "og_image": base + meta.get("og_image", "assets/img/og/site.jpg"),
             }
             footer = foot_min_t if meta.get("footer") == "minimal" else foot_t
             page = mark_active_nav(render(head_t, values), meta.get("nav")) + render(body, values) + render(footer, values)

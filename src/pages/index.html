@@ -1,6 +1,6 @@
 <!--
 title: Home
-title_full: TSS | We make our own apps, and we build yours
+title_full: TSS | We make our own systems, and we build yours
 description: TSS is a veteran-owned systems developer and integrator: our own brands of apps, and complete systems for customers, under their name.
 nav: home
 jsonld: organization
@@ -14,7 +14,7 @@ og_image: assets/img/og/home.jpg
   <div class="wrap intro-grid">
     <div class="intro-copy">
       <span class="eyebrow">Veteran-owned systems developer and integrator</span>
-      <h1 id="intro-title" data-words>We make our own apps.<br><em>We build yours too.</em></h1>
+      <h1 id="intro-title" data-words>We make our own systems.<br><em>We build yours too.</em></h1>
       <p class="lede">Our own brands of apps, and complete systems for public agencies, businesses, and nonprofits.<span class="more"> Watch one build itself, then use it.</span></p>
       <div class="actions intro-actions"><a class="btn btn-brass" href="{{root}}start.html">Start a build</a><a class="btn btn-ghost" href="{{root}}try/">Use a sample app</a></div>
       <p class="intro-links"><a href="{{root}}products.html">Our products</a><a href="{{root}}customer-products.html">Customer products</a><a href="{{root}}services.html">What we build</a></p>
@@ -36,7 +36,7 @@ og_image: assets/img/og/home.jpg
                 <div class="a-side" data-b><span class="a-sh">Streets</span><span class="a-nv on">Board</span><span class="a-nv">New request</span><span class="a-nv">This week</span></div>
                 <div class="a-main">
                   <div class="a-head" data-b><h3>Board</h3><span class="a-sum"><b data-count="3">3</b> new, <b data-count="2">2</b> in progress, <b data-count="3">3</b> done this week</span><span class="a-btn w-only">Export CSV</span></div>
-                  <div class="a-cols">
+                  <div class="a-cols" data-clip>
                     <div class="a-col" data-b><h4>New <i>3</i></h4>
                       <div class="a-card" data-b><span class="a-no">#1042</span><span class="pill red">Urgent</span><b>Pothole</b><small>400 block of W Main St</small><span class="a-go">Start</span></div>
                       <div class="a-card" data-b><span class="a-no">#1041</span><span class="pill">Normal</span><b>Streetlight out</b><small>Pole 17, Liberty and 3rd</small><span class="a-go">Start</span></div>
@@ -81,6 +81,11 @@ og_image: assets/img/og/home.jpg
       <figcaption class="stage-controls">
         <span class="visually-hidden">Sample systems that build themselves. Pick one to watch it, or open it to use it.</span>
         <div class="stage-tabs" role="group" aria-label="Sample systems" data-tabs hidden></div>
+        <form class="stage-name" data-name-form novalidate>
+          <label class="mlabel" for="org-name">Put your name on it</label>
+          <div class="sn-row"><input id="org-name" name="org" type="text" maxlength="26" autocomplete="organization" autocapitalize="words" enterkeyhint="go" placeholder="Your organization's name"><button class="btn btn-brass btn-small" type="submit">Build it</button></div>
+          <p class="sn-note" data-named hidden aria-live="polite"></p>
+        </form>
         <div class="stage-acts">
           <button class="stage-pause" type="button" aria-pressed="false" data-pause hidden><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M4 2.5v11l9-5.5z"/></svg><span>Pause</span></button>
           <a class="stage-use" href="{{root}}try/#try-works" data-use>Use this one</a>
@@ -97,13 +102,13 @@ og_image: assets/img/og/home.jpg
       <h2 id="svc-title">Six kinds of systems. A working sample of each.</h2>
       <p>Pick the one closest to your work and use it right now, with sample data and nothing to sign up for.</p>
     </div>
-    <div class="svc-cards swipe swipe-880" role="group" aria-label="What we build">
-      <a class="svc-card" href="{{root}}services.html#field"><span class="mlabel">SYS-01</span><strong>Work orders and field apps</strong><span class="sc-p">Requests from anywhere, one list for the crew.</span><span class="sc-go">Public works, fleets, HOAs</span></a>
-      <a class="svc-card" href="{{root}}services.html#training"><span class="mlabel">SYS-02</span><strong>Training and compliance</strong><span class="sc-p">Training people finish, records that hold up.</span><span class="sc-go">Departments, training providers</span></a>
-      <a class="svc-card" href="{{root}}services.html#permits"><span class="mlabel">SYS-03</span><strong>Permits and public portals</strong><span class="sc-p">Residents apply from a phone, the clerk works a queue.</span><span class="sc-go">Cities, counties, districts</span></a>
-      <a class="svc-card" href="{{root}}services.html#bookings"><span class="mlabel">SYS-04</span><strong>Reservations and schedules</strong><span class="sc-p">Spaces, shifts, seasons, and dues, without the phone tag.</span><span class="sc-go">Parks, leagues, nonprofits</span></a>
-      <a class="svc-card" href="{{root}}services.html#business"><span class="mlabel">SYS-05</span><strong>Small business tools</strong><span class="sc-p">Estimates and invoices before you leave the driveway.</span><span class="sc-go">Trades, shops, freelancers</span></a>
-      <a class="svc-card" href="{{root}}services.html#idea"><span class="mlabel">SYS-06</span><strong>Your idea, built and licensed</strong><span class="sc-p">You know the field. We build it and set up the licensing.</span><span class="sc-go">Experts with an idea</span></a>
+    <div class="svc-cards" role="group" aria-label="What we build">
+      <a class="svc-card" href="{{root}}services.html#field"><svg class="svc-glyph" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="6" y="5" width="20" height="24" rx="3"/><path d="M12 5v-1h8v1M11 13h10M11 18h10M11 23h6"/></svg><span class="mlabel">SYS-01</span><strong>Work orders and field apps</strong><span class="sc-p">Requests from anywhere, one list for the crew.</span><span class="sc-go">Public works, fleets, HOAs</span></a>
+      <a class="svc-card" href="{{root}}services.html#training"><svg class="svc-glyph" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 4l11 4v7c0 7-5 11-11 13C10 26 5 22 5 15V8z"/><path d="M11 16l4 4 7-8"/></svg><span class="mlabel">SYS-02</span><strong>Training and compliance</strong><span class="sc-p">Training people finish, records that hold up.</span><span class="sc-go">Departments, training providers</span></a>
+      <a class="svc-card" href="{{root}}services.html#permits"><svg class="svc-glyph" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 4h11l6 6v18H8z"/><path d="M19 4v6h6"/><circle cx="16.5" cy="19.5" r="4.5"/><path d="M14.5 19.5l1.5 1.5 2.5-3"/></svg><span class="mlabel">SYS-03</span><strong>Permits and public portals</strong><span class="sc-p">Residents apply from a phone, the clerk works a queue.</span><span class="sc-go">Cities, counties, districts</span></a>
+      <a class="svc-card" href="{{root}}services.html#bookings"><svg class="svc-glyph" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="5" y="7" width="22" height="20" rx="3"/><path d="M5 13h22M11 4v6M21 4v6"/><rect x="10" y="17" width="5" height="4" rx="1"/></svg><span class="mlabel">SYS-04</span><strong>Reservations and schedules</strong><span class="sc-p">Spaces, shifts, seasons, and dues, without the phone tag.</span><span class="sc-go">Parks, leagues, nonprofits</span></a>
+      <a class="svc-card" href="{{root}}services.html#business"><svg class="svc-glyph" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 4h16v24l-3-2-2.5 2-2.5-2-2.5 2-2.5-2L8 28z"/><path d="M12 10h8M12 15h8M12 20h5"/></svg><span class="mlabel">SYS-05</span><strong>Small business tools</strong><span class="sc-p">Estimates and invoices before you leave the driveway.</span><span class="sc-go">Trades, shops, freelancers</span></a>
+      <a class="svc-card" href="{{root}}services.html#idea"><svg class="svc-glyph" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 4a8 8 0 0 0-5 14.3V22h10v-3.7A8 8 0 0 0 16 4z"/><path d="M12 26h8M13.5 29h5"/></svg><span class="mlabel">SYS-06</span><strong>Your idea, built and licensed</strong><span class="sc-p">You know the field. We build it and set up the licensing.</span><span class="sc-go">Experts with an idea</span></a>
     </div>
     <div class="cust-actions"><a class="btn btn-primary" href="{{root}}services.html">What we build</a><a class="btn btn-outline" href="{{root}}try/">Use a sample app</a></div>
   </div>
@@ -150,6 +155,10 @@ og_image: assets/img/og/home.jpg
             <div class="sh-top"><span class="mlabel">SYS-03 / Permit desk</span><span class="mlabel live"><i></i>Live</span></div>
             <div class="sh-body"><b>Apply for a permit</b><span class="sh-row"><i></i><i></i></span><span class="sh-row"><i></i><i></i></span><span class="sh-fee">Fee: $135.00</span><span class="sh-btn">Send application</span></div>
           </div>
+        </div>
+        <div class="how-slider" data-scrub hidden>
+          <input type="range" min="0" max="1000" value="0" step="1" aria-label="Drag through a build, from the first call to the live system">
+          <div class="how-ticks" aria-hidden="true"><span>Call</span><span>Charter</span><span>Updates</span><span>Live</span></div>
         </div>
       </div>
     </div>
@@ -259,6 +268,10 @@ og_image: assets/img/og/home.jpg
     <div class="sec-label" data-seen><span class="n">05</span>Try it</div>
     <h2 id="try-title">Pick who you are. <em>Use the tool.</em></h2>
     <p>Eleven working sample apps, one for each kind of organization we build for.</p>
+    <div class="wall" data-wall role="group" aria-label="The sample apps">
+      <div class="wall-row r1"><div class="wall-run"><a class="wall-app" href="{{root}}try/#try-works"><img src="{{root}}assets/img/try/works.webp" alt="" width="300" height="601" loading="lazy" decoding="async"><span><b>Public works</b>Work orders</span></a><a class="wall-app" href="{{root}}try/#try-gov"><img src="{{root}}assets/img/try/gov.webp" alt="" width="300" height="601" loading="lazy" decoding="async"><span><b>Local government</b>Permit desk</span></a><a class="wall-app" href="{{root}}try/#try-park"><img src="{{root}}assets/img/try/park.webp" alt="" width="300" height="601" loading="lazy" decoding="async"><span><b>Park district</b>Reservations</span></a><a class="wall-app" href="{{root}}try/#try-biz"><img src="{{root}}assets/img/try/biz.webp" alt="" width="300" height="601" loading="lazy" decoding="async"><span><b>Small business</b>Estimates</span></a><a class="wall-app" href="{{root}}try/#try-fleet"><img src="{{root}}assets/img/try/fleet.webp" alt="" width="300" height="601" loading="lazy" decoding="async"><span><b>Fleet and trucking</b>Pre-trip inspections</span></a><a class="wall-app" href="{{root}}try/#try-hoa"><img src="{{root}}assets/img/try/hoa.webp" alt="" width="300" height="601" loading="lazy" decoding="async"><span><b>Property and HOAs</b>Resident requests</span></a><a class="wall-app" href="{{root}}try/#try-works" aria-hidden="true" tabindex="-1"><img src="{{root}}assets/img/try/works.webp" alt="" width="300" height="601" loading="lazy" decoding="async"><span><b>Public works</b>Work orders</span></a><a class="wall-app" href="{{root}}try/#try-gov" aria-hidden="true" tabindex="-1"><img src="{{root}}assets/img/try/gov.webp" alt="" width="300" height="601" loading="lazy" decoding="async"><span><b>Local government</b>Permit desk</span></a><a class="wall-app" href="{{root}}try/#try-park" aria-hidden="true" tabindex="-1"><img src="{{root}}assets/img/try/park.webp" alt="" width="300" height="601" loading="lazy" decoding="async"><span><b>Park district</b>Reservations</span></a><a class="wall-app" href="{{root}}try/#try-biz" aria-hidden="true" tabindex="-1"><img src="{{root}}assets/img/try/biz.webp" alt="" width="300" height="601" loading="lazy" decoding="async"><span><b>Small business</b>Estimates</span></a><a class="wall-app" href="{{root}}try/#try-fleet" aria-hidden="true" tabindex="-1"><img src="{{root}}assets/img/try/fleet.webp" alt="" width="300" height="601" loading="lazy" decoding="async"><span><b>Fleet and trucking</b>Pre-trip inspections</span></a><a class="wall-app" href="{{root}}try/#try-hoa" aria-hidden="true" tabindex="-1"><img src="{{root}}assets/img/try/hoa.webp" alt="" width="300" height="601" loading="lazy" decoding="async"><span><b>Property and HOAs</b>Resident requests</span></a></div></div>
+      <div class="wall-row r2"><div class="wall-run"><a class="wall-app" href="{{root}}try/#try-np"><img src="{{root}}assets/img/try/np.webp" alt="" width="300" height="601" loading="lazy" decoding="async"><span><b>Nonprofit</b>Volunteer shifts</span></a><a class="wall-app" href="{{root}}try/#try-club"><img src="{{root}}assets/img/try/club.webp" alt="" width="300" height="601" loading="lazy" decoding="async"><span><b>Membership organization</b>Members and dues</span></a><a class="wall-app" href="{{root}}try/#try-league"><img src="{{root}}assets/img/try/league.webp" alt="" width="300" height="601" loading="lazy" decoding="async"><span><b>Sports league</b>Season scheduler</span></a><a class="wall-app" href="{{root}}try/#try-learn"><img src="{{root}}assets/img/try/learn.webp" alt="" width="300" height="601" loading="lazy" decoding="async"><span><b>Learning platform</b>Course player</span></a><a class="wall-app" href="{{root}}try/#try-idea"><img src="{{root}}assets/img/try/idea.webp" alt="" width="300" height="601" loading="lazy" decoding="async"><span><b>My own idea</b>Licensing console</span></a><a class="wall-app" href="{{root}}try/#try-works"><img src="{{root}}assets/img/try/works.webp" alt="" width="300" height="601" loading="lazy" decoding="async"><span><b>Public works</b>Work orders</span></a><a class="wall-app" href="{{root}}try/#try-np" aria-hidden="true" tabindex="-1"><img src="{{root}}assets/img/try/np.webp" alt="" width="300" height="601" loading="lazy" decoding="async"><span><b>Nonprofit</b>Volunteer shifts</span></a><a class="wall-app" href="{{root}}try/#try-club" aria-hidden="true" tabindex="-1"><img src="{{root}}assets/img/try/club.webp" alt="" width="300" height="601" loading="lazy" decoding="async"><span><b>Membership organization</b>Members and dues</span></a><a class="wall-app" href="{{root}}try/#try-league" aria-hidden="true" tabindex="-1"><img src="{{root}}assets/img/try/league.webp" alt="" width="300" height="601" loading="lazy" decoding="async"><span><b>Sports league</b>Season scheduler</span></a><a class="wall-app" href="{{root}}try/#try-learn" aria-hidden="true" tabindex="-1"><img src="{{root}}assets/img/try/learn.webp" alt="" width="300" height="601" loading="lazy" decoding="async"><span><b>Learning platform</b>Course player</span></a><a class="wall-app" href="{{root}}try/#try-idea" aria-hidden="true" tabindex="-1"><img src="{{root}}assets/img/try/idea.webp" alt="" width="300" height="601" loading="lazy" decoding="async"><span><b>My own idea</b>Licensing console</span></a><a class="wall-app" href="{{root}}try/#try-works" aria-hidden="true" tabindex="-1"><img src="{{root}}assets/img/try/works.webp" alt="" width="300" height="601" loading="lazy" decoding="async"><span><b>Public works</b>Work orders</span></a></div></div>
+    </div>
     <a class="btn btn-brass" href="{{root}}try/">Open the sample apps</a>
   </div>
 </section>
@@ -271,7 +284,7 @@ og_image: assets/img/og/home.jpg
 </section>
 
 
-<section class="start-band" aria-labelledby="start-title">
+<section class="start-band t-light" aria-labelledby="start-title">
   <div class="wrap">
     <div class="start-band-copy">
       <span class="eyebrow">Start a build</span>

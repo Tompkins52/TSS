@@ -13,7 +13,9 @@ P = A + '/img/products/'
 S = 'file://' + STAGE + '/'
 
 PAGES = [
-  dict(name='home', ey='Veteran-owned systems developer and integrator', h='We make our own apps.', em='We build yours too.',
+  # the picture for every page that does not name its own (build.py's default)
+  dict(name='site', ey='Veteran-owned systems developer and integrator', h='We make our own systems.', em='We build yours too.', pic=('mark', [])),
+  dict(name='home', ey='Veteran-owned systems developer and integrator', h='We make our own systems.', em='We build yours too.',
        pic=('stage', [S + 'stage-works.png'])),
   dict(name='start', ey='Start a build', h='Tell us what needs to work.', sub='Two minutes of questions. Nothing gets built until you approve a fixed price and a date.',
        pic=('list', [('01', 'We read it', 'A reply, usually within three business days'), ('02', 'One conversation', 'Thirty minutes about the problem'),
